@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
@@ -24,8 +24,10 @@ public class MultiheadAttention
     /// <summary>
     /// The number of parallel attention heads.
     /// </summary>
+    [Range(1, int.MaxValue)]
+    [Editor(DesignTypes.NumericUpDownEditor, DesignTypes.UITypeEditor)]
     [Description("The number of parallel attention heads.")]
-    public long NumHeads { get; set; }
+    public long NumHeads { get; set; } = 1;
 
     /// <summary>
     /// The dropout probability on attended weights.
@@ -69,7 +71,7 @@ public class MultiheadAttention
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MultiheadAttention> Process()
     {
-        return Observable.Return(MultiheadAttention(EmbeddedDim, NumHeads, Dropout, Bias, AddBiasKeyValue, AddZeroAttention, KeyDim, ValueDim));
+        return Observable.Return(CreateModule());
     }
 
     /// <summary>
@@ -80,6 +82,15 @@ public class MultiheadAttention
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MultiheadAttention> Process<T>(IObservable<T> source)
     {
-        return source.Select(_ => MultiheadAttention(EmbeddedDim, NumHeads, Dropout, Bias, AddBiasKeyValue, AddZeroAttention, KeyDim, ValueDim));
+        return source.Select(_ => CreateModule());
+    }
+
+    private TorchSharp.Modules.MultiheadAttention CreateModule()
+    {
+        // The embedding dimension is divided by the number of heads in native code
+        if (NumHeads <= 0)
+            throw new InvalidOperationException("The number of heads must be greater than zero.");
+
+        return MultiheadAttention(EmbeddedDim, NumHeads, Dropout, Bias, AddBiasKeyValue, AddZeroAttention, KeyDim, ValueDim);
     }
 }
