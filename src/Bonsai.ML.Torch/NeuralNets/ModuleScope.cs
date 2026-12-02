@@ -1,0 +1,204 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reactive.Linq;
+using TorchSharp.Modules;
+using static TorchSharp.torch;
+
+namespace Bonsai.ML.Torch.NeuralNets;
+
+/// <summary>
+/// Tracks the modules, parameters and buffers which belong to a module defined by a workflow.
+/// </summary>
+/// <remarks>
+/// The scope of a module is active on the current thread while the workflow of the module is being
+/// subscribed to. Operators which create a component of the module resolve it through the active
+/// scope, which creates the component the first time and returns the same component every other
+/// time the workflow is subscribed to. Every subscription to the workflow therefore shares the
+/// components of the module.
+/// </remarks>
+internal sealed class ModuleScope
+{
+    [ThreadStatic]
+    static Frame current;
+
+    readonly nn.Module owner;
+    readonly object gate = new();
+    readonly Dictionary<(object, int), nn.Module> created = [];
+    readonly List<nn.Module> children = [];
+
+    internal ModuleScope(nn.Module owner)
+    {
+        this.owner = owner;
+    }
+
+    /// <summary>
+    /// Gets the activation of the scope on the current thread, or <see langword="null"/> if no
+    /// workflow of a module is being subscribed to.
+    /// </summary>
+    internal static Frame Current => current;
+
+    /// <summary>
+    /// Activates the scope on the current thread until the returned object is disposed.
+    /// </summary>
+    internal IDisposable Enter()
+    {
+        return new Activation(new Frame(this));
+    }
+
+    /// <summary>
+    /// Activates the specified frame on the current thread until the returned object is disposed.
+    /// </summary>
+    internal static IDisposable Restore(Frame frame)
+    {
+        return new Activation(frame);
+    }
+
+    /// <summary>
+    /// Wraps a sequence so that it is always subscribed to in the specified frame, regardless of
+    /// which scope is active when the subscription is made.
+    /// </summary>
+    internal static IObservable<TSource> Bind<TSource>(IObservable<TSource> source, Frame frame)
+    {
+        return Observable.Create<TSource>(observer =>
+        {
+            using (Restore(frame))
+            {
+                return source.SubscribeSafe(observer);
+            }
+        });
+    }
+
+    sealed class Activation : IDisposable
+    {
+        readonly Frame previous;
+
+        internal Activation(Frame frame)
+        {
+            previous = current;
+            current = frame;
+        }
+
+        public void Dispose()
+        {
+            current = previous;
+        }
+    }
+
+    /// <summary>
+    /// Represents one subscription to the workflow of a module.
+    /// </summary>
+    internal sealed class Frame
+    {
+        readonly ModuleScope scope;
+        readonly Dictionary<object, int> occurrences = [];
+
+        internal Frame(ModuleScope scope)
+        {
+            this.scope = scope;
+        }
+
+        /// <summary>
+        /// Returns the module created by the operator identified by the key, creating it if this
+        /// is the first subscription to the workflow which reaches the operator.
+        /// </summary>
+        /// <remarks>
+        /// An operator which is subscribed to more than once by the same subscription to the
+        /// workflow creates one module for each of those subscriptions.
+        /// </remarks>
+        internal IObservable<TModule> Resolve<TModule>(object key, IObservable<TModule> create) where TModule : nn.Module
+        {
+            return Observable.Defer(() =>
+            {
+                int occurrence;
+                lock (scope.gate)
+                {
+                    occurrences.TryGetValue(key, out occurrence);
+                    occurrences[key] = occurrence + 1;
+                    if (scope.created.TryGetValue((key, occurrence), out nn.Module module))
+                        return Observable.Return((TModule)module);
+                }
+
+                return create.Take(1).Do(module =>
+                {
+                    lock (scope.gate)
+                    {
+                        scope.created[(key, occurrence)] = module;
+                    }
+                });
+            });
+        }
+
+        /// <summary>
+        /// Registers the module as a child of the module which owns the scope. A child without a
+        /// name, or whose name is taken, is named after its position.
+        /// </summary>
+        internal TModule Register<TModule>(TModule module, string name = null) where TModule : nn.Module
+        {
+            lock (scope.gate)
+            {
+                if (ReferenceEquals(module, scope.owner) || scope.children.Contains(module))
+                    return module;
+
+                var index = scope.children.Count.ToString();
+                var names = scope.owner.named_children().Select(child => child.name);
+                if (string.IsNullOrEmpty(name) || name.IndexOf('.') >= 0 || names.Contains(name))
+                    name = index;
+
+                scope.owner.register_module(name, module);
+                scope.children.Add(module);
+                return module;
+            }
+        }
+
+        /// <summary>
+        /// Returns the parameter of the module with the specified name, registering a parameter
+        /// initialized with the specified value if the module has none.
+        /// </summary>
+        internal Parameter RegisterParameter(string name, Tensor value, bool requiresGradient)
+        {
+            lock (scope.gate)
+            {
+                if (scope.owner.has_parameter(name))
+                    return scope.owner.get_parameter(name);
+
+                var parameter = CreateParameter(value, requiresGradient);
+                scope.owner.register_parameter(name, parameter);
+                return parameter;
+            }
+        }
+
+        /// <summary>
+        /// Returns the buffer of the module with the specified name, registering the specified
+        /// value as the buffer if the module has none.
+        /// </summary>
+        internal Tensor RegisterBuffer(string name, Tensor value, bool persistent)
+        {
+            lock (scope.gate)
+            {
+                if (scope.owner.has_buffer(name))
+                    return scope.owner.get_buffer(name);
+
+                scope.owner.register_buffer(name, value, persistent);
+                return value;
+            }
+        }
+    }
+
+    internal static string ValidateName(string name, string component)
+    {
+        if (string.IsNullOrEmpty(name) || name.IndexOf('.') >= 0)
+        {
+            throw new InvalidOperationException(
+                $"A {component} of a module requires a name, which cannot contain the '.' character.");
+        }
+
+        return name;
+    }
+
+    // The parameter takes ownership of the tensor it is created from, so it is given its own copy
+    internal static Parameter CreateParameter(Tensor value, bool requiresGradient)
+    {
+        return new Parameter(value.detach().clone(), requiresGradient);
+    }
+}

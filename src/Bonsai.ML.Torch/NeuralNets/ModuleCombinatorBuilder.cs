@@ -1,4 +1,4 @@
-﻿using Bonsai.Expressions;
+using Bonsai.Expressions;
 using System;
 using System.ComponentModel;
 using System.Linq;
@@ -24,34 +24,57 @@ public abstract class ModuleCombinatorBuilder : ExpressionBuilder, ICustomTypeDe
     public override Range<int> ArgumentRange => Range.Create(0, 1);
 
     /// <inheritdoc/>
+    /// <remarks>
+    /// With no input, the operator emits the module. With an input the module accepts, the operator
+    /// creates the module once for each subscription and passes every input through it. With an input
+    /// which is a module taking and returning a single tensor, the operator composes both into a
+    /// sequential module. Any other input creates a new module for each of its elements.
+    /// </remarks>
     public override Expression Build(IEnumerable<Expression> arguments)
     {
-        // We want to return an expression that constructs the module
-        var module = Module.GetType();
+        var moduleFactory = Module.GetType();
+        var instance = Expression.Constant(Module, moduleFactory);
+        var methods = moduleFactory.GetMethods(BindingFlags.Public | BindingFlags.Instance).Where(m => m.Name == "Process").ToArray();
+        var createMethod = methods.FirstOrDefault(m => !m.IsGenericMethod && m.GetParameters().Length == 0);
+        var create = createMethod is null ? null : Expression.Call(instance, createMethod);
 
-        // arguments can either be empty or contain a single argument
-        if (!arguments.Any())
+        var argument = arguments.FirstOrDefault();
+        if (argument is null)
         {
-            // if empty, we call the non generic Process method
-            var methodInfo = module.GetMethods(BindingFlags.Public | BindingFlags.Instance).First(m => m.Name == "Process" && !m.IsGenericMethod);
-            return Expression.Call(
-                Expression.Constant(Module, module),
-                methodInfo
-            );
+            if (create is null)
+                throw new InvalidOperationException($"The {GetElementDisplayName(Module)} operator requires an input.");
+
+            return ModuleDispatch.BuildCreate(create);
         }
-        else
+
+        if (create is not null)
         {
-            // if there is an argument, we call the generic Process method
-            var argument = arguments.First();
-            var argumentType = argument.Type.GetGenericArguments()[0];
-            var methodInfo = module.GetMethods(BindingFlags.Public | BindingFlags.Instance).First(m => m.Name == "Process" && m.IsGenericMethodDefinition && m.GetGenericArguments().Length == 1);
-            var genericMethodInfo = methodInfo.MakeGenericMethod(argumentType);
-            return Expression.Call(
-                Expression.Constant(Module, module),
-                genericMethodInfo,
-                argument
-            );
+            var dispatch = ModuleDispatch.BuildInput(create, argument);
+            if (dispatch is not null)
+                return dispatch;
         }
+
+        // An operator which declares the type of its input is given the input as it is
+        var typedMethod = methods.FirstOrDefault(m =>
+            !m.IsGenericMethod &&
+            m.GetParameters().Length == 1 &&
+            m.GetParameters()[0].ParameterType.IsAssignableFrom(argument.Type));
+        if (typedMethod is not null)
+            return Expression.Call(instance, typedMethod, argument);
+
+        var argumentType = argument.Type.GetGenericArguments()[0];
+        var methodInfo = methods.First(m => m.IsGenericMethodDefinition && m.GetGenericArguments().Length == 1);
+
+        // An operator which takes a collection of parameters also accepts the module they belong to
+        var constraints = methodInfo.GetGenericArguments()[0].GetGenericParameterConstraints();
+        if (constraints.Contains(typeof(IEnumerable<TorchSharp.Modules.Parameter>)) &&
+            typeof(TorchSharp.torch.nn.Module).IsAssignableFrom(argumentType))
+        {
+            argument = Expression.Call(typeof(ModuleDispatch), nameof(ModuleDispatch.Parameters), [argumentType], argument);
+            argumentType = typeof(IEnumerable<TorchSharp.Modules.Parameter>);
+        }
+
+        return Expression.Call(instance, methodInfo.MakeGenericMethod(argumentType), argument);
     }
 
     AttributeCollection ICustomTypeDescriptor.GetAttributes()
