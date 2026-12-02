@@ -15,7 +15,7 @@ internal class ModuleCombinatorPropertyDescriptor(PropertyDescriptor descriptor)
 
     public override bool CanResetValue(object component)
     {
-        return true;
+        return false;
     }
 
     public override object GetValue(object component)
@@ -26,7 +26,6 @@ internal class ModuleCombinatorPropertyDescriptor(PropertyDescriptor descriptor)
 
     public override void ResetValue(object component)
     {
-        descriptor.SetValue(component, null);
     }
 
     public override void SetValue(object component, object value)
