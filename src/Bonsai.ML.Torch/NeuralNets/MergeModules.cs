@@ -17,16 +17,20 @@ namespace Bonsai.ML.Torch.NeuralNets;
 public class MergeModules
 {
     /// <summary>
-    /// Merges the input sequences of modules and casts them to the base module class.
+    /// Merges the first module of each input sequence into a collection of base module types.
     /// </summary>
-    /// <param name="sources"></param>
-    /// <returns></returns>
+    /// <param name="sources">The sequences of modules to merge, in the order of the collection.</param>
+    /// <returns>A sequence containing the collection of modules.</returns>
+    /// <exception cref="ArgumentException">
+    /// One of the modules does not take a single tensor as input and return a single tensor.
+    /// </exception>
     public IObservable<IEnumerable<Module<Tensor, Tensor>>> Process(params IObservable<Module>[] sources)
     {
         return Observable
             .Concat(sources.Select(source =>
-                source.Take(1)))
-            .OfType<Module<Tensor, Tensor>>()
+                source.FirstAsync()))
+            .Select(module => module as Module<Tensor, Tensor> ?? throw new ArgumentException(
+                $"The module {module.GetType().Name} cannot be merged because it does not take a single tensor as input and return a single tensor, which is required for merging."))
             .ToList()
             .Select(modules => modules.AsEnumerable());
     }
