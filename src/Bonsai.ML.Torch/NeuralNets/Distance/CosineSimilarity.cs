@@ -33,7 +33,7 @@ public class CosineSimilarity
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.CosineSimilarity> Process()
     {
-        return Observable.Return(CosineSimilarity(Dim, Eps));
+        return Observable.Defer(() => Observable.Return(CosineSimilarity(Dim, Eps)));
     }
 
     /// <summary>

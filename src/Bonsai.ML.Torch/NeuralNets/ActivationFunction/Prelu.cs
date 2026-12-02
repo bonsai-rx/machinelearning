@@ -48,7 +48,7 @@ public class Prelu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.PReLU> Process()
     {
-        return Observable.Return(PReLU(NumParameters, InitialValue, Device, Type));
+        return Observable.Defer(() => Observable.Return(PReLU(NumParameters, InitialValue, Device, Type)));
     }
 
     /// <summary>

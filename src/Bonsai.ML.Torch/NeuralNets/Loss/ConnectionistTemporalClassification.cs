@@ -39,7 +39,7 @@ public class ConnectionistTemporalClassification
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.CTCLoss> Process()
     {
-        return Observable.Return(CTCLoss(Blank, ZeroInfinity, Reduction));
+        return Observable.Defer(() => Observable.Return(CTCLoss(Blank, ZeroInfinity, Reduction)));
     }
 
     /// <summary>

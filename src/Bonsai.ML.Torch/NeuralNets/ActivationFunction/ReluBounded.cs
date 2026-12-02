@@ -27,7 +27,7 @@ public class ReluBounded
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ReLU6> Process()
     {
-        return Observable.Return(ReLU6(Inplace));
+        return Observable.Defer(() => Observable.Return(ReLU6(Inplace)));
     }
 
     /// <summary>

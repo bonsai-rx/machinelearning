@@ -33,7 +33,7 @@ public class Dropout3D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Dropout3d> Process()
     {
-        return Observable.Return(nn.Dropout3d(Probability, Inplace));
+        return Observable.Defer(() => Observable.Return(nn.Dropout3d(Probability, Inplace)));
     }
 
     /// <summary>

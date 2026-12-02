@@ -34,7 +34,7 @@ public class Unflatten
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Unflatten> Process()
     {
-        return Observable.Return(Unflatten(Dim, UnflattenedSize));
+        return Observable.Defer(() => Observable.Return(Unflatten(Dim, UnflattenedSize)));
     }
 
     /// <summary>

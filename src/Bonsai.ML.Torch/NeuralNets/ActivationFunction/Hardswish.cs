@@ -27,7 +27,7 @@ public class Hardswish
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Hardswish> Process()
     {
-        return Observable.Return(Hardswish(Inplace));
+        return Observable.Defer(() => Observable.Return(Hardswish(Inplace)));
     }
 
     /// <summary>

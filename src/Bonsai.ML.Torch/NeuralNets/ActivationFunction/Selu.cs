@@ -27,7 +27,7 @@ public class Selu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.SELU> Process()
     {
-        return Observable.Return(SELU(Inplace));
+        return Observable.Defer(() => Observable.Return(SELU(Inplace)));
     }
 
     /// <summary>

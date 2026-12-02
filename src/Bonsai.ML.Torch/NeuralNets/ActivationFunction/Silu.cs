@@ -21,7 +21,7 @@ public class Silu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.SiLU> Process()
     {
-        return Observable.Return(SiLU());
+        return Observable.Defer(() => Observable.Return(SiLU()));
     }
 
     /// <summary>

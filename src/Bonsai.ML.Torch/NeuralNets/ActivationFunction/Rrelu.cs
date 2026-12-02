@@ -39,7 +39,7 @@ public class Rrelu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.RReLU> Process()
     {
-        return Observable.Return(RReLU(Lower, Upper, Inplace));
+        return Observable.Defer(() => Observable.Return(RReLU(Lower, Upper, Inplace)));
     }
 
     /// <summary>

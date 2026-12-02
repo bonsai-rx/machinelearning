@@ -65,7 +65,7 @@ public class BatchNorm2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.BatchNorm2d> Process()
     {
-        return Observable.Return(BatchNorm2d(Features, Eps, Momentum, Affine, TrackRunningStats, Device, Type));
+        return Observable.Defer(() => Observable.Return(BatchNorm2d(Features, Eps, Momentum, Affine, TrackRunningStats, Device, Type)));
     }
 
     /// <summary>

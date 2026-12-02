@@ -31,7 +31,7 @@ public class AdaptiveAvgPool2D
     /// </summary>
     public IObservable<TorchSharp.Modules.AdaptiveAvgPool2d> Process()
     {
-        return Observable.Return(AdaptiveAvgPool2d(OutputSize));
+        return Observable.Defer(() => Observable.Return(AdaptiveAvgPool2d(OutputSize)));
     }
 
     /// <summary>

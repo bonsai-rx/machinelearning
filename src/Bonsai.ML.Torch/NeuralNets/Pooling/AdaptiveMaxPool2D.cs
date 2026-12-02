@@ -31,7 +31,7 @@ public class AdaptiveMaxPool2D
     /// </summary>
     public IObservable<TorchSharp.Modules.AdaptiveMaxPool2d> Process()
     {
-        return Observable.Return(AdaptiveMaxPool2d(OutputSize));
+        return Observable.Defer(() => Observable.Return(AdaptiveMaxPool2d(OutputSize)));
     }
 
     /// <summary>

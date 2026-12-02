@@ -21,7 +21,7 @@ public class Identity
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Identity> Process()
     {
-        return Observable.Return(nn.Identity());
+        return Observable.Defer(() => Observable.Return(nn.Identity()));
     }
 
     /// <summary>

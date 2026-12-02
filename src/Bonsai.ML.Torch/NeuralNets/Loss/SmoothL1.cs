@@ -33,7 +33,7 @@ public class SmoothL1
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.SmoothL1Loss> Process()
     {
-        return Observable.Return(SmoothL1Loss(Reduction, Beta));
+        return Observable.Defer(() => Observable.Return(SmoothL1Loss(Reduction, Beta)));
     }
 
     /// <summary>

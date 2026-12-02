@@ -59,7 +59,7 @@ public class Bilinear
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Bilinear> Process()
     {
-        return Observable.Return(Bilinear(In1Features, In2Features, OutputSize, HasBias, Device, Type));
+        return Observable.Defer(() => Observable.Return(Bilinear(In1Features, In2Features, OutputSize, HasBias, Device, Type)));
     }
 
     /// <summary>

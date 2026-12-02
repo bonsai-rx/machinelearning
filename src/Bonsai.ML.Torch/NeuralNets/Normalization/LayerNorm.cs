@@ -60,7 +60,7 @@ public class LayerNorm
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LayerNorm> Process()
     {
-        return Observable.Return(LayerNorm(NormalizedShape, Eps, ElementwiseAffine, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(LayerNorm(NormalizedShape, Eps, ElementwiseAffine, Bias, Device, Type)));
     }
 
     /// <summary>

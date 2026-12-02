@@ -46,7 +46,7 @@ public class MaxUnpool2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MaxUnpool2d> Process()
     {
-        return Observable.Return(MaxUnpool2d(KernelSize, Stride, Padding));
+        return Observable.Defer(() => Observable.Return(MaxUnpool2d(KernelSize, Stride, Padding)));
     }
 
     /// <summary>

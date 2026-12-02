@@ -67,7 +67,7 @@ public class MultiMarginLoss : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MultiMarginLoss> Process()
     {
-        return Observable.Return(MultiMarginLoss(P, Margin, Weight, Reduction));
+        return Observable.Defer(() => Observable.Return(MultiMarginLoss(P, Margin, Weight, Reduction)));
     }
 
     /// <summary>

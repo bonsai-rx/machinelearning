@@ -83,7 +83,7 @@ public class RecurrentNeuralNetwork
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.RNN> Process()
     {
-        return Observable.Return(RNN(InputSize, HiddenSize, NumLayers, NonLinearity, Bias, BatchFirst, Dropout, Bidirectional, Device, Type));
+        return Observable.Defer(() => Observable.Return(RNN(InputSize, HiddenSize, NumLayers, NonLinearity, Bias, BatchFirst, Dropout, Bidirectional, Device, Type)));
     }
 
     /// <summary>

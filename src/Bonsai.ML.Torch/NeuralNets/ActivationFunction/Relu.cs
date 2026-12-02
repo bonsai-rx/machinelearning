@@ -27,7 +27,7 @@ public class Relu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ReLU> Process()
     {
-        return Observable.Return(ReLU(Inplace));
+        return Observable.Defer(() => Observable.Return(ReLU(Inplace)));
     }
 
     /// <summary>

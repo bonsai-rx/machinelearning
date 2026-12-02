@@ -26,7 +26,7 @@ public class PixelShuffle
     /// </summary>
     public IObservable<TorchSharp.Modules.PixelShuffle> Process()
     {
-        return Observable.Return(PixelShuffle(UpscaleFactor));
+        return Observable.Defer(() => Observable.Return(PixelShuffle(UpscaleFactor)));
     }
 
     /// <summary>

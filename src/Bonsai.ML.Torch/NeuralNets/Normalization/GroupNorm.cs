@@ -59,7 +59,7 @@ public class GroupNorm
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.GroupNorm> Process()
     {
-        return Observable.Return(GroupNorm(NumGroups, NumChannels, Eps, Affine, Device, Type));
+        return Observable.Defer(() => Observable.Return(GroupNorm(NumGroups, NumChannels, Eps, Affine, Device, Type)));
     }
 
     /// <summary>

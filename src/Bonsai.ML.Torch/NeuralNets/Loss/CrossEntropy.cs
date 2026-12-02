@@ -61,7 +61,7 @@ public class CrossEntropy : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.CrossEntropyLoss> Process()
     {
-        return Observable.Return(CrossEntropyLoss(Weight, IgnoreIndex, Reduction));
+        return Observable.Defer(() => Observable.Return(CrossEntropyLoss(Weight, IgnoreIndex, Reduction)));
     }
 
     /// <summary>

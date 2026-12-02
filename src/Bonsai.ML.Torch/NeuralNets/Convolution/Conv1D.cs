@@ -90,7 +90,7 @@ public class Conv1D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Conv1d> Process()
     {
-        return Observable.Return(Conv1d(InChannels, OutChannels, KernelSize, Stride, Padding, Dilation, PaddingMode, Groups, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(Conv1d(InChannels, OutChannels, KernelSize, Stride, Padding, Dilation, PaddingMode, Groups, Bias, Device, Type)));
     }
 
     /// <summary>

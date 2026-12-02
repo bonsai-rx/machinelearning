@@ -33,7 +33,7 @@ public class Softplus
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Softplus> Process()
     {
-        return Observable.Return(Softplus(Beta, Threshold));
+        return Observable.Defer(() => Observable.Return(Softplus(Beta, Threshold)));
     }
 
     /// <summary>

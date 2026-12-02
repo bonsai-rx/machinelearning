@@ -101,7 +101,7 @@ public class ConvTranspose3D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ConvTranspose3d> Process()
     {
-        return Observable.Return(ConvTranspose3d(InChannels, OutChannels, KernelSize, Stride, Padding, OutputPadding, Dilation, PaddingMode, Groups, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(ConvTranspose3d(InChannels, OutChannels, KernelSize, Stride, Padding, OutputPadding, Dilation, PaddingMode, Groups, Bias, Device, Type)));
     }
 
     /// <summary>

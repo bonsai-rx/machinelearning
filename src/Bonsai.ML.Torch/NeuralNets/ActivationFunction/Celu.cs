@@ -33,7 +33,7 @@ public class Celu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.CELU> Process()
     {
-        return Observable.Return(CELU(Alpha, Inplace));
+        return Observable.Defer(() => Observable.Return(CELU(Alpha, Inplace)));
     }
 
     /// <summary>

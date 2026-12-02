@@ -27,7 +27,7 @@ public class MeanAbsoluteError
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.L1Loss> Process()
     {
-        return Observable.Return(L1Loss(Reduction));
+        return Observable.Defer(() => Observable.Return(L1Loss(Reduction)));
     }
 
     /// <summary>

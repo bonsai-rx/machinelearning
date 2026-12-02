@@ -27,7 +27,7 @@ public class SoftMargin
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.SoftMarginLoss> Process()
     {
-        return Observable.Return(SoftMarginLoss(Reduction));
+        return Observable.Defer(() => Observable.Return(SoftMarginLoss(Reduction)));
     }
 
     /// <summary>

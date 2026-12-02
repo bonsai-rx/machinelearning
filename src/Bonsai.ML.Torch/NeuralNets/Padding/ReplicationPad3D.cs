@@ -28,7 +28,7 @@ public class ReplicationPad3D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ReplicationPad3d> Process()
     {
-        return Observable.Return(ReplicationPad3d(PaddingSize));
+        return Observable.Defer(() => Observable.Return(ReplicationPad3d(PaddingSize)));
     }
 
     /// <summary>

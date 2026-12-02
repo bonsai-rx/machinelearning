@@ -90,7 +90,7 @@ public class EmbeddingBag
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.EmbeddingBag> Process()
     {
-        return Observable.Return(EmbeddingBag(NumEmbeddings, EmbeddingDims, MaxNorm, NormType, ScaleGradByFreq, Mode, Sparse, IncludeLastOffset, PaddingIndex, Device, Type));
+        return Observable.Defer(() => Observable.Return(EmbeddingBag(NumEmbeddings, EmbeddingDims, MaxNorm, NormType, ScaleGradByFreq, Mode, Sparse, IncludeLastOffset, PaddingIndex, Device, Type)));
     }
 
     /// <summary>

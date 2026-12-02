@@ -27,7 +27,7 @@ public class Gelu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.GELU> Process()
     {
-        return Observable.Return(GELU(InPlace));
+        return Observable.Defer(() => Observable.Return(GELU(InPlace)));
     }
 
     /// <summary>

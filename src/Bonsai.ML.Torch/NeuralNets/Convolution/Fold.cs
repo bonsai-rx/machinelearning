@@ -56,7 +56,7 @@ public class Fold
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Fold> Process()
     {
-        return Observable.Return(Fold(OutputSize, KernelSize, Dilation, Padding, Stride));
+        return Observable.Defer(() => Observable.Return(Fold(OutputSize, KernelSize, Dilation, Padding, Stride)));
     }
 
     /// <summary>

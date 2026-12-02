@@ -59,7 +59,7 @@ public class RecurrentNeuralNetworkCell
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.RNNCell> Process()
     {
-        return Observable.Return(RNNCell(InputSize, HiddenSize, NonLinearity, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(RNNCell(InputSize, HiddenSize, NonLinearity, Bias, Device, Type)));
     }
 
     /// <summary>

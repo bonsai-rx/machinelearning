@@ -27,7 +27,7 @@ public class PixelUnshuffle
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.PixelUnshuffle> Process()
     {
-        return Observable.Return(PixelUnshuffle(DownscaleFactor));
+        return Observable.Defer(() => Observable.Return(PixelUnshuffle(DownscaleFactor)));
     }
 
     /// <summary>

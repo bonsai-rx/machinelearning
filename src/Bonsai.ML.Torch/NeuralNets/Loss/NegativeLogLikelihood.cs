@@ -56,7 +56,7 @@ public class NegativeLogLikelihood : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.NLLLoss> Process()
     {
-        return Observable.Return(NLLLoss(Weight, Reduction));
+        return Observable.Defer(() => Observable.Return(NLLLoss(Weight, Reduction)));
     }
 
     /// <summary>

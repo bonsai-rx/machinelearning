@@ -45,7 +45,7 @@ public class LocalResponseNorm
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LocalResponseNorm> Process()
     {
-        return Observable.Return(LocalResponseNorm(Size, Alpha, Beta, K));
+        return Observable.Defer(() => Observable.Return(LocalResponseNorm(Size, Alpha, Beta, K)));
     }
 
     /// <summary>

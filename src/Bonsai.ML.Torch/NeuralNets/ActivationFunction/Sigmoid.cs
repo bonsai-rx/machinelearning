@@ -21,7 +21,7 @@ public class Sigmoid
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Sigmoid> Process()
     {
-        return Observable.Return(Sigmoid());
+        return Observable.Defer(() => Observable.Return(Sigmoid()));
     }
 
     /// <summary>

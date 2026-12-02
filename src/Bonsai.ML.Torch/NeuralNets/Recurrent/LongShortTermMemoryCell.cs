@@ -53,7 +53,7 @@ public class LongShortTermMemoryCell
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LSTMCell> Process()
     {
-        return Observable.Return(LSTMCell(InputSize, HiddenSize, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(LSTMCell(InputSize, HiddenSize, Bias, Device, Type)));
     }
 
     /// <summary>

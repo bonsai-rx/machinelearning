@@ -75,7 +75,7 @@ public class BinaryCrossEntropyWithLogits : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.BCEWithLogitsLoss> Process()
     {
-        return Observable.Return(BCEWithLogitsLoss(Weight, Reduction, PosWeights));
+        return Observable.Defer(() => Observable.Return(BCEWithLogitsLoss(Weight, Reduction, PosWeights)));
     }
 
     /// <summary>

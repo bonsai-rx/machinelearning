@@ -27,7 +27,7 @@ public class MultiLabelMarginLoss
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MultiLabelMarginLoss> Process()
     {
-        return Observable.Return(MultiLabelMarginLoss(Reduction));
+        return Observable.Defer(() => Observable.Return(MultiLabelMarginLoss(Reduction)));
     }
 
     /// <summary>

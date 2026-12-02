@@ -71,7 +71,7 @@ public class MultiheadAttention
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MultiheadAttention> Process()
     {
-        return Observable.Return(CreateModule());
+        return Observable.Defer(() => Observable.Return(CreateModule()));
     }
 
     /// <summary>

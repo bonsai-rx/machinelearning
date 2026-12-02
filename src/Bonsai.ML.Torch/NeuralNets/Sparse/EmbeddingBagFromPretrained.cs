@@ -105,7 +105,7 @@ public class EmbeddingBagFromPretrained : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.EmbeddingBag> Process()
     {
-        return Observable.Return(EmbeddingBag_from_pretrained(Embeddings, Freeze, MaxNorm, NormType, ScaleGradByFreq, Mode, Sparse, IncludeLastOffset, PaddingIndex, Device, Type));
+        return Observable.Defer(() => Observable.Return(EmbeddingBag_from_pretrained(Embeddings, Freeze, MaxNorm, NormType, ScaleGradByFreq, Mode, Sparse, IncludeLastOffset, PaddingIndex, Device, Type)));
     }
 
     /// <summary>

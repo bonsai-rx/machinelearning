@@ -55,7 +55,7 @@ public class BinaryCrossEntropy : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.BCELoss> Process()
     {
-        return Observable.Return(BCELoss(Weight, Reduction));
+        return Observable.Defer(() => Observable.Return(BCELoss(Weight, Reduction)));
     }
 
     /// <summary>

@@ -46,7 +46,7 @@ public class PoissonNegativeLogLikelihood
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.PoissonNLLLoss> Process()
     {
-        return Observable.Return(PoissonNLLLoss(LogInput, Full, Eps, Reduction));
+        return Observable.Defer(() => Observable.Return(PoissonNLLLoss(LogInput, Full, Eps, Reduction)));
     }
 
     /// <summary>

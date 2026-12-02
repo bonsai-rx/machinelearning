@@ -28,7 +28,7 @@ public class ReflectionPad2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ReflectionPad2d> Process()
     {
-        return Observable.Return(ReflectionPad2d(PaddingSize));
+        return Observable.Defer(() => Observable.Return(ReflectionPad2d(PaddingSize)));
     }
 
     /// <summary>

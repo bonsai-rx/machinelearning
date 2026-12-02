@@ -65,7 +65,7 @@ public class InstanceNorm2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.InstanceNorm2d> Process()
     {
-        return Observable.Return(InstanceNorm2d(Features, Eps, Momentum, Affine, TrackRunningStats, Device, Type));
+        return Observable.Defer(() => Observable.Return(InstanceNorm2d(Features, Eps, Momentum, Affine, TrackRunningStats, Device, Type)));
     }
 
     /// <summary>

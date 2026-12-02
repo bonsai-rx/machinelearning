@@ -63,7 +63,7 @@ public class Transformer
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Transformer> Process()
     {
-        return Observable.Return(nn.Transformer(DimModel, NumHeads, NumEncoderLayers, NumDecoderLayers, DimFeedforward, Dropout, Activation));
+        return Observable.Defer(() => Observable.Return(nn.Transformer(DimModel, NumHeads, NumEncoderLayers, NumDecoderLayers, DimFeedforward, Dropout, Activation)));
     }
 
     /// <summary>

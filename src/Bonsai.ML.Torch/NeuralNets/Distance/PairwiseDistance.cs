@@ -39,7 +39,7 @@ public class PairwiseDistance
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.PairwiseDistance> Process()
     {
-        return Observable.Return(PairwiseDistance(P, Eps, KeepDim));
+        return Observable.Defer(() => Observable.Return(PairwiseDistance(P, Eps, KeepDim)));
     }
 
     /// <summary>

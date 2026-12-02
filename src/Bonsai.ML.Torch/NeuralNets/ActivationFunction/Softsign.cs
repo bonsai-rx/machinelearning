@@ -21,7 +21,7 @@ public class Softsign
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Softsign> Process()
     {
-        return Observable.Return(Softsign());
+        return Observable.Defer(() => Observable.Return(Softsign()));
     }
 
     /// <summary>

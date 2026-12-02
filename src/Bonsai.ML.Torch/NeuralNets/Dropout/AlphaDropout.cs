@@ -33,7 +33,7 @@ public class AlphaDropout
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.AlphaDropout> Process()
     {
-        return Observable.Return(AlphaDropout(Probability, Inplace));
+        return Observable.Defer(() => Observable.Return(AlphaDropout(Probability, Inplace)));
     }
 
     /// <summary>

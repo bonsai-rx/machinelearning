@@ -21,7 +21,7 @@ public class Tanhshrink
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Tanhshrink> Process()
     {
-        return Observable.Return(Tanhshrink());
+        return Observable.Defer(() => Observable.Return(Tanhshrink()));
     }
 
     /// <summary>

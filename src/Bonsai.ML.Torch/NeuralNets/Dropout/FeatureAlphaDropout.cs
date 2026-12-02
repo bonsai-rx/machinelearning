@@ -27,7 +27,7 @@ public class FeatureAlphaDropout
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.FeatureAlphaDropout> Process()
     {
-        return Observable.Return(FeatureAlphaDropout(Probability));
+        return Observable.Defer(() => Observable.Return(FeatureAlphaDropout(Probability)));
     }
 
     /// <summary>

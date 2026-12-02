@@ -55,7 +55,7 @@ public class MultiLabelSoftMarginLoss : IScalarTypeProvider
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MultiLabelSoftMarginLoss> Process()
     {
-        return Observable.Return(MultiLabelSoftMarginLoss(Weight, Reduction));
+        return Observable.Defer(() => Observable.Return(MultiLabelSoftMarginLoss(Weight, Reduction)));
     }
 
     /// <summary>

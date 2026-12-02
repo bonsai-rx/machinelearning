@@ -53,7 +53,7 @@ public class GatedRecurrentUnitCell
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.GRUCell> Process()
     {
-        return Observable.Return(GRUCell(InputSize, HiddenSize, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(GRUCell(InputSize, HiddenSize, Bias, Device, Type)));
     }
 
     /// <summary>

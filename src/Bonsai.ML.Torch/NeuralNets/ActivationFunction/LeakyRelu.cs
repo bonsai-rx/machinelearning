@@ -33,7 +33,7 @@ public class LeakyRelu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LeakyReLU> Process()
     {
-        return Observable.Return(LeakyReLU(NegativeSlope, Inplace));
+        return Observable.Defer(() => Observable.Return(LeakyReLU(NegativeSlope, Inplace)));
     }
 
     /// <summary>

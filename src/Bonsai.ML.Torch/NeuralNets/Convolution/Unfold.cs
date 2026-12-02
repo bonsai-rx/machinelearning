@@ -49,7 +49,7 @@ public class Unfold
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Unfold> Process()
     {
-        return Observable.Return(Unfold(KernelSize, Dilation, Padding, Stride));
+        return Observable.Defer(() => Observable.Return(Unfold(KernelSize, Dilation, Padding, Stride)));
     }
 
     /// <summary>

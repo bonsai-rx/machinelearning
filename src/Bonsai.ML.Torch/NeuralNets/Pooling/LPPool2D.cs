@@ -51,7 +51,7 @@ public class LPPool2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LPPool2d> Process()
     {
-        return Observable.Return(LPPool2d(Norm, KernelSize, Stride, CeilMode));
+        return Observable.Defer(() => Observable.Return(LPPool2d(Norm, KernelSize, Stride, CeilMode)));
     }
 
     /// <summary>

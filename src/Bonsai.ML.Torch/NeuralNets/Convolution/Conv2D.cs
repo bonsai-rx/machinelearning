@@ -94,7 +94,7 @@ public class Conv2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Conv2d> Process()
     {
-        return Observable.Return(Conv2d(InChannels, OutChannels, KernelSize, Stride, Padding, Dilation, PaddingMode, Groups, Bias, Device, Type));
+        return Observable.Defer(() => Observable.Return(Conv2d(InChannels, OutChannels, KernelSize, Stride, Padding, Dilation, PaddingMode, Groups, Bias, Device, Type)));
     }
 
     /// <summary>

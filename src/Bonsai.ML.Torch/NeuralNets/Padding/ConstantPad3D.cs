@@ -34,7 +34,7 @@ public class ConstantPad3D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ConstantPad3d> Process()
     {
-        return Observable.Return(ConstantPad3d(PaddingSize, Value));
+        return Observable.Defer(() => Observable.Return(ConstantPad3d(PaddingSize, Value)));
     }
 
     /// <summary>

@@ -77,7 +77,7 @@ public class LongShortTermMemory
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LSTM> Process()
     {
-        return Observable.Return(LSTM(InputSize, HiddenSize, NumLayers, Bias, BatchFirst, Dropout, Bidirectional, Device, Type));
+        return Observable.Defer(() => Observable.Return(LSTM(InputSize, HiddenSize, NumLayers, Bias, BatchFirst, Dropout, Bidirectional, Device, Type)));
     }
 
     /// <summary>

@@ -27,7 +27,7 @@ public class Softmin
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Softmin> Process()
     {
-        return Observable.Return(Softmin(Dim));
+        return Observable.Defer(() => Observable.Return(Softmin(Dim)));
     }
 
     /// <summary>

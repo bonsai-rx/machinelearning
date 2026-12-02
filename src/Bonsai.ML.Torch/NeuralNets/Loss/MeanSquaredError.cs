@@ -27,7 +27,7 @@ public class MeanSquaredError
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MSELoss> Process()
     {
-        return Observable.Return(MSELoss(Reduction));
+        return Observable.Defer(() => Observable.Return(MSELoss(Reduction)));
     }
 
     /// <summary>

@@ -33,7 +33,7 @@ public class KullbackLeiblerDivergence
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.KLDivLoss> Process()
     {
-        return Observable.Return(KLDivLoss(LogTarget, Reduction));
+        return Observable.Defer(() => Observable.Return(KLDivLoss(LogTarget, Reduction)));
     }
 
     /// <summary>

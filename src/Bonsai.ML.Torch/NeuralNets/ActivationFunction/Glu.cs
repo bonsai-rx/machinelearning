@@ -27,7 +27,7 @@ public class Glu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.GLU> Process()
     {
-        return Observable.Return(GLU(Dim));
+        return Observable.Defer(() => Observable.Return(GLU(Dim)));
     }
 
     /// <summary>

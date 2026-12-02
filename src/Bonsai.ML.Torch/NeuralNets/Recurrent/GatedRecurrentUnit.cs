@@ -77,7 +77,7 @@ public class GatedRecurrentUnit
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.GRU> Process()
     {
-        return Observable.Return(GRU(InputSize, HiddenSize, NumLayers, Bias, BatchFirst, Dropout, Bidirectional, Device, Type));
+        return Observable.Defer(() => Observable.Return(GRU(InputSize, HiddenSize, NumLayers, Bias, BatchFirst, Dropout, Bidirectional, Device, Type)));
     }
 
     /// <summary>

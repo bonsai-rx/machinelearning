@@ -33,7 +33,7 @@ public class MarginRanking
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MarginRankingLoss> Process()
     {
-        return Observable.Return(MarginRankingLoss(Margin, Reduction));
+        return Observable.Defer(() => Observable.Return(MarginRankingLoss(Margin, Reduction)));
     }
 
     /// <summary>

@@ -51,7 +51,7 @@ public class TransformerDecoderLayer
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.TransformerDecoderLayer> Process()
     {
-        return Observable.Return(TransformerDecoderLayer(DimModel, NumHeads, DimFeedforward, Dropout, Activation));
+        return Observable.Defer(() => Observable.Return(TransformerDecoderLayer(DimModel, NumHeads, DimFeedforward, Dropout, Activation)));
     }
 
     /// <summary>

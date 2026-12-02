@@ -77,7 +77,7 @@ public class Embedding
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Embedding> Process()
     {
-        return Observable.Return(Embedding(NumEmbeddings, EmbeddingDims, PaddingIdx, MaxNorm, NormType, ScaleGradByFreq, Sparse, Device, Type));
+        return Observable.Defer(() => Observable.Return(Embedding(NumEmbeddings, EmbeddingDims, PaddingIdx, MaxNorm, NormType, ScaleGradByFreq, Sparse, Device, Type)));
     }
 
     /// <summary>

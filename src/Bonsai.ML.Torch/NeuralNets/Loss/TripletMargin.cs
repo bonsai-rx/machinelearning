@@ -51,7 +51,7 @@ public class TripletMargin
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.TripletMarginLoss> Process()
     {
-        return Observable.Return(TripletMarginLoss(Margin, P, Eps, Swap, Reduction));
+        return Observable.Defer(() => Observable.Return(TripletMarginLoss(Margin, P, Eps, Swap, Reduction)));
     }
 
     /// <summary>

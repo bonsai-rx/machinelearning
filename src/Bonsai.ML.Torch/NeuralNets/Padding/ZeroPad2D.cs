@@ -28,7 +28,7 @@ public class ZeroPad2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ZeroPad2d> Process()
     {
-        return Observable.Return(ZeroPad2d(PaddingSize));
+        return Observable.Defer(() => Observable.Return(ZeroPad2d(PaddingSize)));
     }
 
     /// <summary>

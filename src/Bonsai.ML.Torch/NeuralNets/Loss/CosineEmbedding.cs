@@ -33,7 +33,7 @@ public class CosineEmbedding
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.CosineEmbeddingLoss> Process()
     {
-        return Observable.Return(CosineEmbeddingLoss(Margin, Reduction));
+        return Observable.Defer(() => Observable.Return(CosineEmbeddingLoss(Margin, Reduction)));
     }
 
     /// <summary>

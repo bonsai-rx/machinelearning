@@ -39,7 +39,7 @@ public class GaussianNegativeLogLikelihood
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.GaussianNLLLoss> Process()
     {
-        return Observable.Return(GaussianNLLLoss(Full, Eps, Reduction));
+        return Observable.Defer(() => Observable.Return(GaussianNLLLoss(Full, Eps, Reduction)));
     }
 
     /// <summary>

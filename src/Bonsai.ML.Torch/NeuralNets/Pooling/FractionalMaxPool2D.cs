@@ -42,7 +42,7 @@ public class FractionalMaxPool2D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.FractionalMaxPool2d> Process()
     {
-        return Observable.Return(FractionalMaxPool2d(KernelSize, OutputSize, OutputRatio));
+        return Observable.Defer(() => Observable.Return(FractionalMaxPool2d(KernelSize, OutputSize, OutputRatio)));
     }
 
     /// <summary>

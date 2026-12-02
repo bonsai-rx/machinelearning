@@ -27,7 +27,7 @@ public class Softmax
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Softmax> Process()
     {
-        return Observable.Return(Softmax(Dim));
+        return Observable.Defer(() => Observable.Return(Softmax(Dim)));
     }
 
     /// <summary>

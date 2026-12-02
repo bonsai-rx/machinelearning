@@ -27,7 +27,7 @@ public class LogSoftmax
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.LogSoftmax> Process()
     {
-        return Observable.Return(LogSoftmax(Dim));
+        return Observable.Defer(() => Observable.Return(LogSoftmax(Dim)));
     }
 
     /// <summary>

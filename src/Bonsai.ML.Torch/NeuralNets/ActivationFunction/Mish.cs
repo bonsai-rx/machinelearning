@@ -21,7 +21,7 @@ public class Mish
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Mish> Process()
     {
-        return Observable.Return(Mish());
+        return Observable.Defer(() => Observable.Return(Mish()));
     }
 
     /// <summary>

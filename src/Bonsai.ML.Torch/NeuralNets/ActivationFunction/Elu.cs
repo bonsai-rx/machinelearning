@@ -33,7 +33,7 @@ public class Elu
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ELU> Process()
     {
-        return Observable.Return(ELU(Alpha, Inplace));
+        return Observable.Defer(() => Observable.Return(ELU(Alpha, Inplace)));
     }
 
     /// <summary>

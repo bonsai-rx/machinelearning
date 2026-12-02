@@ -55,7 +55,7 @@ public class MaxPool1D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.MaxPool1d> Process()
     {
-        return Observable.Return(MaxPool1d(KernelSize, Stride, Padding, Dilation, CeilMode));
+        return Observable.Defer(() => Observable.Return(MaxPool1d(KernelSize, Stride, Padding, Dilation, CeilMode)));
     }
 
     /// <summary>

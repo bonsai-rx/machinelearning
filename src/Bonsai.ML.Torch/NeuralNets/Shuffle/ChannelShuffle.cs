@@ -27,7 +27,7 @@ public class ChannelShuffle
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.ChannelShuffle> Process()
     {
-        return Observable.Return(ChannelShuffle(Groups));
+        return Observable.Defer(() => Observable.Return(ChannelShuffle(Groups)));
     }
 
     /// <summary>

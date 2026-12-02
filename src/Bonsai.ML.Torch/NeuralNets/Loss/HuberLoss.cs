@@ -33,7 +33,7 @@ public class HuberLoss
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.HuberLoss> Process()
     {
-        return Observable.Return(HuberLoss(Delta, Reduction));
+        return Observable.Defer(() => Observable.Return(HuberLoss(Delta, Reduction)));
     }
 
     /// <summary>

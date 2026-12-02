@@ -39,7 +39,7 @@ public class Hardtanh
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Hardtanh> Process()
     {
-        return Observable.Return(Hardtanh(MinVal, MaxVal, Inplace));
+        return Observable.Defer(() => Observable.Return(Hardtanh(MinVal, MaxVal, Inplace)));
     }
 
     /// <summary>

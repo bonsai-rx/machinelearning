@@ -21,7 +21,7 @@ public class Tanh
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Tanh> Process()
     {
-        return Observable.Return(Tanh());
+        return Observable.Defer(() => Observable.Return(Tanh()));
     }
 
     /// <summary>

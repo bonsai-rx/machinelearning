@@ -61,7 +61,7 @@ public class Upsample
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Upsample> Process()
     {
-        return Observable.Return(Upsample(Size, ScaleFactor, Mode, AlignCorners, RecomputeScaleFactor));
+        return Observable.Defer(() => Observable.Return(Upsample(Size, ScaleFactor, Mode, AlignCorners, RecomputeScaleFactor)));
     }
 
     /// <summary>

@@ -27,7 +27,7 @@ public class Softshrink
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Softshrink> Process()
     {
-        return Observable.Return(Softshrink(Lambda));
+        return Observable.Defer(() => Observable.Return(Softshrink(Lambda)));
     }
 
     /// <summary>

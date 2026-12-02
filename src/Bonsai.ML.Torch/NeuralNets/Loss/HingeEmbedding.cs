@@ -33,7 +33,7 @@ public class HingeEmbedding
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.HingeEmbeddingLoss> Process()
     {
-        return Observable.Return(HingeEmbeddingLoss(Margin, Reduction));
+        return Observable.Defer(() => Observable.Return(HingeEmbeddingLoss(Margin, Reduction)));
     }
 
     /// <summary>

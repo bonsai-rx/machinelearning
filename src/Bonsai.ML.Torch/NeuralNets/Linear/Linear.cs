@@ -53,7 +53,7 @@ public class Linear
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Linear> Process()
     {
-        return Observable.Return(nn.Linear(InputSize, OutputSize, HasBias, Device, Type));
+        return Observable.Defer(() => Observable.Return(nn.Linear(InputSize, OutputSize, HasBias, Device, Type)));
     }
 
     /// <summary>

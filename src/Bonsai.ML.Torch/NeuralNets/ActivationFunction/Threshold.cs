@@ -39,7 +39,7 @@ public class Threshold
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Threshold> Process()
     {
-        return Observable.Return(Threshold(ThresholdValue, FillValue, Inplace));
+        return Observable.Defer(() => Observable.Return(Threshold(ThresholdValue, FillValue, Inplace)));
     }
 
     /// <summary>

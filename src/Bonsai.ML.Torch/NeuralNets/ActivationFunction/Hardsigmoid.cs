@@ -27,7 +27,7 @@ public class Hardsigmoid
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Hardsigmoid> Process()
     {
-        return Observable.Return(Hardsigmoid(Inplace));
+        return Observable.Defer(() => Observable.Return(Hardsigmoid(Inplace)));
     }
 
     /// <summary>

@@ -33,7 +33,7 @@ public class Flatten
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.Flatten> Process()
     {
-        return Observable.Return(nn.Flatten(StartDim, EndDim));
+        return Observable.Defer(() => Observable.Return(nn.Flatten(StartDim, EndDim)));
     }
 
     /// <summary>

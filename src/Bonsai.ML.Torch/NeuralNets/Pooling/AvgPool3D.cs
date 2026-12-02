@@ -64,7 +64,7 @@ public class AvgPool3D
     /// <returns></returns>
     public IObservable<TorchSharp.Modules.AvgPool3d> Process()
     {
-        return Observable.Return(AvgPool3d(KernelSize, Stride, Padding, CeilMode, CountIncludePad, DivisorOverride));
+        return Observable.Defer(() => Observable.Return(AvgPool3d(KernelSize, Stride, Padding, CeilMode, CountIncludePad, DivisorOverride)));
     }
 
     /// <summary>
