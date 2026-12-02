@@ -4,12 +4,7 @@ using System.Linq.Expressions;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reactive.Linq;
-using System.Reflection;
-using System.Xml.Serialization;
-using TorchSharp;
 using static TorchSharp.torch;
-using static TorchSharp.torch.nn;
-using static TorchSharp.torch.jit;
 using Bonsai.Expressions;
 
 namespace Bonsai.ML.Torch.NeuralNets;
@@ -29,57 +24,22 @@ public class LoadModuleStateBuilder : SingleArgumentExpressionBuilder
     public string ModulePath { get; set; }
 
     /// <inheritdoc/>
-    public override Expression Build(IEnumerable<Expression> args)
+    public override Expression Build(IEnumerable<Expression> arguments)
     {
-        var inputArg = args.First().Type.GetGenericArguments()[0];
-        bool isInputModule = false;
-        for (var t = inputArg; t != null && t != typeof(object); t = t.BaseType)
+        var source = arguments.First();
+        var moduleType = source.Type.GetGenericArguments()[0];
+        if (!typeof(nn.Module).IsAssignableFrom(moduleType))
+            throw new InvalidOperationException("The LoadModuleState operator requires a torch module as input.");
+
+        return Expression.Call(Expression.Constant(this), nameof(Process), [moduleType], source);
+    }
+
+    private IObservable<TModule> Process<TModule>(IObservable<TModule> source) where TModule : nn.Module
+    {
+        return source.Select(module =>
         {
-            if (t.GetType() == typeof(nn.Module) || t.IsGenericType && t.GetGenericTypeDefinition().Name.StartsWith("Module`"))
-            {
-                isInputModule = true;
-                break;
-            }
-        }
-
-        if (!isInputModule)
-            throw new InvalidOperationException("The LoadModuleState operator requires a Module type as input.");
-
-        var selectMethod = typeof(Observable)
-            .GetMethods()
-            .First(m =>
-                m.Name == nameof(Observable.Select) &&
-                m.IsGenericMethodDefinition &&
-                m.GetParameters().Length == 2);
-
-        var moduleParameter = Expression.Parameter(inputArg, "m");
-
-        var moduleLoadMethods = typeof(nn.Module)
-            .GetMethods(BindingFlags.Instance | BindingFlags.Public)
-            .Where(m => m.Name == "load" &&
-                m.GetParameters().Length == 4 &&
-                m.GetParameters()[0].ParameterType == typeof(string) &&
-                m.GetParameters()[1].ParameterType == typeof(bool) &&
-                m.GetParameters()[2].ParameterType == typeof(IList<string>) &&
-                m.GetParameters()[3].ParameterType == typeof(Dictionary<string, bool>));
-
-        var moduleLoadMethod = moduleLoadMethods.First();
-
-        List<Expression> moduleLoadArgs =
-        [
-            Expression.Constant(ModulePath, typeof(string)),
-            Expression.Constant(true),
-            Expression.Constant(null, typeof(IList<string>)),
-            Expression.Constant(null, typeof(Dictionary<string, bool>))
-        ];
-
-        var loadCall = Expression.Call(moduleParameter, moduleLoadMethod, moduleLoadArgs);
-
-        var convertLoadCall = Expression.Convert(loadCall, inputArg);
-        var lambda = Expression.Lambda(convertLoadCall, moduleParameter);
-
-        var genericSelectMethod = selectMethod.MakeGenericMethod(inputArg, inputArg);
-
-        return Expression.Call(genericSelectMethod, args.First(), lambda);
+            module.load(ModulePath);
+            return module;
+        });
     }
 }
