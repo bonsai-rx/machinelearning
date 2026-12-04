@@ -35,15 +35,26 @@ internal sealed class WorkflowModuleCore<TResult> : IDisposable
     void Connect()
     {
         error = null;
-        using (scope.Enter())
+
+        // The tensors created while subscribing to the workflow are held by the workflow, so they
+        // outlive any dispose scope which is open where the module is created or moved
+        using var tensors = NewDisposeScope();
+        try
         {
-            subscription = connect().Subscribe(
-                value =>
-                {
-                    result = value;
-                    hasResult = true;
-                },
-                ex => error = ex);
+            using (scope.Enter())
+            {
+                subscription = connect().Subscribe(
+                    value =>
+                    {
+                        result = value;
+                        hasResult = true;
+                    },
+                    ex => error = ex);
+            }
+        }
+        finally
+        {
+            tensors.Detach(tensors.DisposablesView);
         }
     }
 
