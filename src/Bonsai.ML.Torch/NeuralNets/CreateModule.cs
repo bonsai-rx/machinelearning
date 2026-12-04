@@ -32,6 +32,9 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// <see cref="RegisterModule"/> operators.
 /// </para>
 /// <para>
+/// A <see cref="SetModuleAttributes"/> operator inside the workflow moves the module to a device and data type when the module is created, and emits the device and data type of the module for the operators inside the workflow which need them. Externalizing the properties of that operator makes them properties of this operator.
+/// </para>
+/// <para>
 /// With no input, the operator emits the module. With one sequence the module accepts connected
 /// to each WorkflowInput, the operator creates the module once for each subscription and applies
 /// the workflow to the sequences, which places no constraint on when the workflow responds. With

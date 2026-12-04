@@ -39,6 +39,7 @@ public class WorkflowModule<T, TResult> : nn.Module<T, TResult>
     {
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
         core = new WorkflowModuleCore<TResult>(this, () => selector(input));
+        core.Move();
     }
 
     /// <inheritdoc/>
@@ -66,7 +67,7 @@ public class WorkflowModule<T, TResult> : nn.Module<T, TResult>
     protected override void _toEpilog(ScalarType? dtype, Device device, bool non_blocking)
     {
         base._toEpilog(dtype, device, non_blocking);
-        lock (core) core.Reset();
+        lock (core) core.Moved(device, dtype);
     }
 
     /// <inheritdoc/>
@@ -110,6 +111,7 @@ public class WorkflowModule<T1, T2, TResult> : nn.Module<T1, T2, TResult>
     {
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
         core = new WorkflowModuleCore<TResult>(this, () => selector(input1, input2));
+        core.Move();
     }
 
     /// <inheritdoc/>
@@ -174,7 +176,7 @@ public class WorkflowModule<T1, T2, TResult> : nn.Module<T1, T2, TResult>
     protected override void _toEpilog(ScalarType? dtype, Device device, bool non_blocking)
     {
         base._toEpilog(dtype, device, non_blocking);
-        lock (core) core.Reset();
+        lock (core) core.Moved(device, dtype);
     }
 
     /// <inheritdoc/>
@@ -221,6 +223,7 @@ public class WorkflowModule<T1, T2, T3, TResult> : nn.Module<T1, T2, T3, TResult
     {
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
         core = new WorkflowModuleCore<TResult>(this, () => selector(input1, input2, input3));
+        core.Move();
     }
 
     /// <inheritdoc/>
@@ -292,7 +295,7 @@ public class WorkflowModule<T1, T2, T3, TResult> : nn.Module<T1, T2, T3, TResult
     protected override void _toEpilog(ScalarType? dtype, Device device, bool non_blocking)
     {
         base._toEpilog(dtype, device, non_blocking);
-        lock (core) core.Reset();
+        lock (core) core.Moved(device, dtype);
     }
 
     /// <inheritdoc/>
@@ -342,6 +345,7 @@ public class WorkflowModule<T1, T2, T3, T4, TResult> : nn.Module<T1, T2, T3, T4,
     {
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
         core = new WorkflowModuleCore<TResult>(this, () => selector(input1, input2, input3, input4));
+        core.Move();
     }
 
     /// <inheritdoc/>
@@ -424,7 +428,7 @@ public class WorkflowModule<T1, T2, T3, T4, TResult> : nn.Module<T1, T2, T3, T4,
     protected override void _toEpilog(ScalarType? dtype, Device device, bool non_blocking)
     {
         base._toEpilog(dtype, device, non_blocking);
-        lock (core) core.Reset();
+        lock (core) core.Moved(device, dtype);
     }
 
     /// <inheritdoc/>
@@ -477,6 +481,7 @@ public class WorkflowModule<T1, T2, T3, T4, T5, TResult> : nn.Module<T1, T2, T3,
     {
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
         core = new WorkflowModuleCore<TResult>(this, () => selector(input1, input2, input3, input4, input5));
+        core.Move();
     }
 
     /// <inheritdoc/>
@@ -567,7 +572,7 @@ public class WorkflowModule<T1, T2, T3, T4, T5, TResult> : nn.Module<T1, T2, T3,
     protected override void _toEpilog(ScalarType? dtype, Device device, bool non_blocking)
     {
         base._toEpilog(dtype, device, non_blocking);
-        lock (core) core.Reset();
+        lock (core) core.Moved(device, dtype);
     }
 
     /// <inheritdoc/>
@@ -623,6 +628,7 @@ public class WorkflowModule<T1, T2, T3, T4, T5, T6, TResult> : nn.Module<T1, T2,
     {
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
         core = new WorkflowModuleCore<TResult>(this, () => selector(input1, input2, input3, input4, input5, input6));
+        core.Move();
     }
 
     /// <inheritdoc/>
@@ -721,7 +727,7 @@ public class WorkflowModule<T1, T2, T3, T4, T5, T6, TResult> : nn.Module<T1, T2,
     protected override void _toEpilog(ScalarType? dtype, Device device, bool non_blocking)
     {
         base._toEpilog(dtype, device, non_blocking);
-        lock (core) core.Reset();
+        lock (core) core.Moved(device, dtype);
     }
 
     /// <inheritdoc/>

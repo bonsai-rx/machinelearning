@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reactive.Linq;
+using TorchSharp;
 using TorchSharp.Modules;
 using static TorchSharp.torch;
 
@@ -26,6 +27,11 @@ internal sealed class ModuleScope
     readonly object gate = new();
     readonly Dictionary<(object, int), nn.Module> created = [];
     readonly List<nn.Module> children = [];
+    Device requestedDevice;
+    ScalarType? requestedType;
+    Device device;
+    ScalarType? type;
+    bool initialized;
 
     internal ModuleScope(nn.Module owner)
     {
@@ -37,6 +43,44 @@ internal sealed class ModuleScope
     /// workflow of a module is being subscribed to.
     /// </summary>
     internal static Frame Current => current;
+
+    /// <summary>
+    /// Moves the module to the device and data type requested by its workflow, if any.
+    /// </summary>
+    internal void Move()
+    {
+        Device device;
+        ScalarType? type;
+        lock (gate)
+        {
+            device = requestedDevice;
+            type = requestedType;
+        }
+
+        if (device is not null && type.HasValue)
+            owner.to(device, type.Value);
+        else if (device is not null)
+            owner.to(device);
+        else if (type.HasValue)
+            owner.to(type.Value);
+
+        lock (gate)
+        {
+            initialized = true;
+        }
+    }
+
+    /// <summary>
+    /// Records the device and data type the module was moved to. A value which is not specified leaves the corresponding record unchanged.
+    /// </summary>
+    internal void Moved(Device device, ScalarType? type)
+    {
+        lock (gate)
+        {
+            this.device = device ?? this.device;
+            this.type = type ?? this.type;
+        }
+    }
 
     /// <summary>
     /// Returns a sequence which emits the module created by the operator identified by the key. Inside the workflow of a module, the module is created the first time the workflow is subscribed to and shared by every later subscription. Elsewhere, a module is created for each subscription.
@@ -161,6 +205,28 @@ internal sealed class ModuleScope
                 scope.owner.register_module(name, module);
                 scope.children.Add(module);
                 return module;
+            }
+        }
+
+        /// <summary>
+        /// Requests the module which owns the scope to be moved to the specified device and data type once its workflow has been subscribed to, and returns the device and data type of the module. A value which is not specified leaves the corresponding request unchanged.
+        /// </summary>
+        /// <remarks>
+        /// The module is moved once, when it is created. Until then the request stands for where the module is, and a request made afterwards has no effect.
+        /// </remarks>
+        internal ModuleAttributes GetAttributes(Device device, ScalarType? type)
+        {
+            lock (scope.gate)
+            {
+                if (!scope.initialized)
+                {
+                    scope.requestedDevice = device ?? scope.requestedDevice;
+                    scope.requestedType = type ?? scope.requestedType;
+                }
+
+                return new ModuleAttributes(
+                    scope.device ?? (scope.initialized ? null : scope.requestedDevice) ?? get_default_device(),
+                    scope.type ?? (scope.initialized ? null : scope.requestedType) ?? get_default_dtype());
             }
         }
 

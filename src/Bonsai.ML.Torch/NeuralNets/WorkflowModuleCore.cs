@@ -48,6 +48,33 @@ internal sealed class WorkflowModuleCore<TResult> : IDisposable
     }
 
     /// <summary>
+    /// Moves the module to the device and data type requested by its workflow. The module is
+    /// moved after its components have been created and before it is used, since moving a module
+    /// replaces its parameters.
+    /// </summary>
+    internal void Move()
+    {
+        try
+        {
+            scope.Move();
+        }
+        catch
+        {
+            owner.Dispose();
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// Records the device and data type the module was moved to and subscribes to the workflow again.
+    /// </summary>
+    internal void Moved(Device device, ScalarType? type)
+    {
+        scope.Moved(device, type);
+        Reset();
+    }
+
+    /// <summary>
     /// Subscribes to the workflow again. The workflow holds on to the parameters and buffers it
     /// was given, which are replaced when the module is moved to another device or data type.
     /// </summary>
