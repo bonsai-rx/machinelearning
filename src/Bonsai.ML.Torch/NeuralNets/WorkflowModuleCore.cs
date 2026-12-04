@@ -12,7 +12,7 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// <typeparam name="TResult">The type of the output of the module.</typeparam>
 /// <remarks>
 /// The module keeps one subscription to its workflow, driven by the inputs of each call. The
-/// components created by the workflow during that subscription belong to the module.
+/// components created by the workflow while the module is being created belong to the module.
 /// </remarks>
 internal sealed class WorkflowModuleCore<TResult> : IDisposable
 {
@@ -30,6 +30,9 @@ internal sealed class WorkflowModuleCore<TResult> : IDisposable
         this.connect = connect;
         scope = new ModuleScope(owner);
         Connect();
+
+        // The components of the module are the ones created by this first subscription
+        scope.Seal();
     }
 
     void Connect()

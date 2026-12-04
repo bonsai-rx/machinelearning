@@ -32,6 +32,9 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// <see cref="RegisterModule"/> operators.
 /// </para>
 /// <para>
+/// The workflow is subscribed to when the module is created, and again each time the module is applied to a sequence or moved to another device or data type. The modules, parameters and buffers created by the first subscription are the components of the module, and every later subscription is given those same components. A module, parameter or buffer which the workflow first creates later, such as one created for each input, does not belong to the module.
+/// </para>
+/// <para>
 /// A <see cref="SetModuleAttributes"/> operator inside the workflow moves the module to a device and data type when the module is created, and emits the device and data type of the module for the operators inside the workflow which need them. Externalizing the properties of that operator makes them properties of this operator.
 /// </para>
 /// <para>

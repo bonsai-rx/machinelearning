@@ -17,6 +17,9 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// scope, which creates the component the first time and returns the same component every other
 /// time the workflow is subscribed to. Every subscription to the workflow therefore shares the
 /// components of the module.
+/// <para>
+/// The components of a module are the ones created while the module is being created. Once the module is built, an operator which was not reached until then gets a component which does not belong to the module.
+/// </para>
 /// </remarks>
 internal sealed class ModuleScope
 {
@@ -32,6 +35,7 @@ internal sealed class ModuleScope
     Device device;
     ScalarType? type;
     bool initialized;
+    bool built;
 
     internal ModuleScope(nn.Module owner)
     {
@@ -43,6 +47,17 @@ internal sealed class ModuleScope
     /// workflow of a module is being subscribed to.
     /// </summary>
     internal static Frame Current => current;
+
+    /// <summary>
+    /// Marks the module as built, after which no more components are added to it.
+    /// </summary>
+    internal void Seal()
+    {
+        lock (gate)
+        {
+            built = true;
+        }
+    }
 
     /// <summary>
     /// Moves the module to the device and data type requested by its workflow, if any.
@@ -161,7 +176,8 @@ internal sealed class ModuleScope
         /// </summary>
         /// <remarks>
         /// An operator which is subscribed to more than once by the same subscription to the
-        /// workflow creates one module for each of those subscriptions.
+        /// workflow creates one module for each of those subscriptions. A module created after
+        /// the module which owns the scope is built is not shared with other subscriptions.
         /// </remarks>
         internal IObservable<TModule> Resolve<TModule>(object key, IObservable<TModule> create) where TModule : nn.Module
         {
@@ -180,7 +196,8 @@ internal sealed class ModuleScope
                 {
                     lock (scope.gate)
                     {
-                        scope.created[(key, occurrence)] = module;
+                        if (!scope.built)
+                            scope.created[(key, occurrence)] = module;
                     }
                 });
             });
@@ -188,13 +205,14 @@ internal sealed class ModuleScope
 
         /// <summary>
         /// Registers the module as a child of the module which owns the scope. A child without a
-        /// name, or whose name is taken, is named after its position.
+        /// name, or whose name is taken, is named after its position. A module which owns a scope
+        /// that is already built gets no more children.
         /// </summary>
         internal TModule Register<TModule>(TModule module, string name = null) where TModule : nn.Module
         {
             lock (scope.gate)
             {
-                if (ReferenceEquals(module, scope.owner) || scope.children.Contains(module))
+                if (ReferenceEquals(module, scope.owner) || scope.children.Contains(module) || scope.built)
                     return module;
 
                 var index = scope.children.Count.ToString();
@@ -232,7 +250,8 @@ internal sealed class ModuleScope
 
         /// <summary>
         /// Returns the parameter of the module with the specified name, registering a parameter
-        /// initialized with the specified value if the module has none.
+        /// initialized with the specified value if the module has none. A module which is
+        /// already built gets no more parameters.
         /// </summary>
         internal Parameter RegisterParameter(string name, Tensor value, bool requiresGradient)
         {
@@ -242,14 +261,17 @@ internal sealed class ModuleScope
                     return scope.owner.get_parameter(name);
 
                 var parameter = CreateParameter(value, requiresGradient);
-                scope.owner.register_parameter(name, parameter);
+                if (!scope.built)
+                    scope.owner.register_parameter(name, parameter);
+
                 return parameter;
             }
         }
 
         /// <summary>
         /// Returns the buffer of the module with the specified name, registering the specified
-        /// value as the buffer if the module has none.
+        /// value as the buffer if the module has none. A module which is already built gets no
+        /// more buffers.
         /// </summary>
         internal Tensor RegisterBuffer(string name, Tensor value, bool persistent)
         {
@@ -258,7 +280,9 @@ internal sealed class ModuleScope
                 if (scope.owner.has_buffer(name))
                     return scope.owner.get_buffer(name);
 
-                scope.owner.register_buffer(name, value, persistent);
+                if (!scope.built)
+                    scope.owner.register_buffer(name, value, persistent);
+
                 return value;
             }
         }
