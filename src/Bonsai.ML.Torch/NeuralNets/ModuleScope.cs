@@ -227,6 +227,29 @@ internal sealed class ModuleScope
         }
 
         /// <summary>
+        /// Registers the module given to the operator identified by the key as a child of the module which owns the scope, and returns the module the operator registered the first time the workflow was subscribed to.
+        /// </summary>
+        /// <remarks>
+        /// The modules given to an operator during one subscription to the workflow are told apart by their order. A module given to the operator after the module which owns the scope is built, in a position at which nothing was registered, is returned unchanged.
+        /// </remarks>
+        internal TModule Register<TModule>(object key, TModule module, string name) where TModule : nn.Module
+        {
+            lock (scope.gate)
+            {
+                occurrences.TryGetValue(key, out int occurrence);
+                occurrences[key] = occurrence + 1;
+                if (scope.created.TryGetValue((key, occurrence), out nn.Module registered))
+                    return (TModule)registered;
+
+                if (scope.built)
+                    return module;
+
+                scope.created[(key, occurrence)] = module;
+                return Register(module, name);
+            }
+        }
+
+        /// <summary>
         /// Requests the module which owns the scope to be moved to the specified device and data type once its workflow has been subscribed to, and returns the device and data type of the module. A value which is not specified leaves the corresponding request unchanged.
         /// </summary>
         /// <remarks>

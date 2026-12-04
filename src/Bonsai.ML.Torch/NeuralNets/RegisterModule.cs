@@ -14,6 +14,9 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// created elsewhere, such as a module shared through a subject, which then remains usable on its
 /// own while its parameters are trained, saved and moved together with the module it was
 /// registered on. Outside the workflow of a module, the modules are passed through unchanged.
+/// <para>
+/// The modules are registered while the module whose workflow contains the operator is being created. Every later subscription to that workflow gets the registered modules in the same order, in place of the modules in its own sequence, so an operator which creates a new module for each subscription adds a single child. A module which arrives after the module is created, in a position at which nothing was registered, is passed through unchanged and is not registered.
+/// </para>
 /// </remarks>
 [Combinator]
 [Description("Registers each module in the sequence as a child of the module whose workflow contains the operator.")]
@@ -32,13 +35,13 @@ public class RegisterModule
     /// </summary>
     /// <typeparam name="TModule">The type of the module.</typeparam>
     /// <param name="source">The sequence of modules to register.</param>
-    /// <returns>A sequence which is identical to the source sequence.</returns>
+    /// <returns>A sequence containing the registered module for each module in the source sequence.</returns>
     public IObservable<TModule> Process<TModule>(IObservable<TModule> source) where TModule : nn.Module
     {
         return Observable.Defer(() =>
         {
             var frame = ModuleScope.Current;
-            return frame is null ? source : source.Do(module => frame.Register(module, Name));
+            return frame is null ? source : source.Select(module => frame.Register(this, module, Name));
         });
     }
 }
