@@ -51,7 +51,7 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// expression builder workflow.
 /// </remarks>
 /// <param name="workflow">The expression builder workflow specifying the forward computation of the module.</param>
-[WorkflowElementCategory(ElementCategory.Source)]
+[WorkflowElementCategory(ElementCategory.Combinator)]
 [Description("Creates a module whose forward computation is specified by the encapsulated workflow.")]
 public class CreateModule(ExpressionBuilderGraph workflow) : WorkflowExpressionBuilder(workflow)
 {
