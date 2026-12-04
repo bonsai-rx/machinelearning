@@ -16,6 +16,9 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// <summary>
 /// Loads a TorchScript module from the specified file path.
 /// </summary>
+/// <remarks>
+/// Inside the workflow of a module, the TorchScript module is loaded once and shared by every subscription to the workflow.
+/// </remarks>
 [Combinator]
 [Description("Loads a TorchScript module from the specified file path. In order to correctly infer the module type, pass into the operator objects representing the desired ScriptModule generic argument types.")]
 [WorkflowElementCategory(ElementCategory.Source)]
@@ -41,10 +44,10 @@ public class LoadScriptModule
     /// <returns></returns>
     public IObservable<ScriptModule<Tensor, Tensor>> Process()
     {
-        return Observable.Defer(() =>
+        return ModuleScope.Resolve(this, () =>
         {
-            var scriptModule = Device is null ? load<Tensor, Tensor>(ScriptModulePath) : load<Tensor, Tensor>(ScriptModulePath, Device);
-            return Observable.Return(scriptModule);
+            var device = Device;
+            return device is null ? load<Tensor, Tensor>(ScriptModulePath) : load<Tensor, Tensor>(ScriptModulePath, device);
         });
     }
 }

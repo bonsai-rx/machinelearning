@@ -150,10 +150,12 @@ internal static class ModuleDispatch
         return Observable.Defer(() =>
         {
             var frame = ModuleScope.Current;
-            return source.SelectMany(upstream => Resolve(frame, key, create).Select(module =>
+            return source.SelectMany(upstream => Resolve(frame, key, create).SelectMany(module =>
             {
+                // The sequential module is resolved like its layers, so that every subscription to the workflow of a module gets the same one
                 frame?.Register(module, name);
-                return Sequential(Flatten(upstream).Concat([module]));
+                var compose = Observable.Defer(() => Observable.Return(Sequential(Flatten(upstream).Concat([module]))));
+                return Resolve(frame, (key, typeof(Sequential)), compose);
             }));
         });
     }

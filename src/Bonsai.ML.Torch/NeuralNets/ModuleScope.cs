@@ -39,6 +39,19 @@ internal sealed class ModuleScope
     internal static Frame Current => current;
 
     /// <summary>
+    /// Returns a sequence which emits the module created by the operator identified by the key. Inside the workflow of a module, the module is created the first time the workflow is subscribed to and shared by every later subscription. Elsewhere, a module is created for each subscription.
+    /// </summary>
+    internal static IObservable<TModule> Resolve<TModule>(object key, Func<TModule> create) where TModule : nn.Module
+    {
+        return Observable.Defer(() =>
+        {
+            var module = Observable.Defer(() => Observable.Return(create()));
+            var frame = current;
+            return frame is null ? module : frame.Resolve(key, module);
+        });
+    }
+
+    /// <summary>
     /// Activates the scope on the current thread until the returned object is disposed.
     /// </summary>
     internal IDisposable Enter()

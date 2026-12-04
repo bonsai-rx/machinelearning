@@ -10,6 +10,9 @@ namespace Bonsai.ML.Torch.NeuralNets;
 /// <summary>
 /// Loads a neural network module from a specified architecture.
 /// </summary>
+/// <remarks>
+/// Inside the workflow of a module, the neural network module is loaded once and shared by every subscription to the workflow.
+/// </remarks>
 [Combinator]
 [Description("Loads a neural network module from a specified architecture.")]
 [WorkflowElementCategory(ElementCategory.Source)]
@@ -51,7 +54,7 @@ public class LoadModuleArchitecture
     /// <exception cref="ArgumentException">The model architecture is not supported.</exception>
     public IObservable<Module<Tensor, Tensor>> Process()
     {
-        return Observable.Defer(() =>
+        return ModuleScope.Resolve(this, () =>
         {
             var device = Device;
             var numClasses = NumClasses;
@@ -69,7 +72,7 @@ public class LoadModuleArchitecture
             if (!string.IsNullOrEmpty(ModelWeightsPath))
                 module.load(ModelWeightsPath);
 
-            return Observable.Return(module);
+            return module;
         });
     }
 }
