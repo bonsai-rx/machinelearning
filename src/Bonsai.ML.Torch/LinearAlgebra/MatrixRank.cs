@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
-using static TorchSharp.torch.linalg;
 
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
@@ -42,6 +41,6 @@ public class MatrixRank
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tensor> source)
     {
-        return source.Select(tensor => matrix_rank(tensor, atol: AbsoluteTolerance, rtol: RelativeTolerance, hermitian: Hermitian));
+        return source.Select(tensor => linalg.matrix_rank(tensor, atol: AbsoluteTolerance, rtol: RelativeTolerance, hermitian: Hermitian));
     }
 }

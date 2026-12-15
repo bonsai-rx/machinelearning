@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
-using static TorchSharp.torch.linalg;
 
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
@@ -27,7 +26,7 @@ public class MultiDot
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor>> source)
     {
-        return source.Select(value => multi_dot([value.Item1, value.Item2]));
+        return source.Select(value => linalg.multi_dot([value.Item1, value.Item2]));
     }
 
     /// <summary>
@@ -35,7 +34,7 @@ public class MultiDot
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => multi_dot([value.Item1, value.Item2, value.Item3]));
+        return source.Select(value => linalg.multi_dot([value.Item1, value.Item2, value.Item3]));
     }
 
     /// <summary>
@@ -43,7 +42,7 @@ public class MultiDot
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => multi_dot([value.Item1, value.Item2, value.Item3, value.Item4]));
+        return source.Select(value => linalg.multi_dot([value.Item1, value.Item2, value.Item3, value.Item4]));
     }
 
     /// <summary>
@@ -51,7 +50,7 @@ public class MultiDot
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => multi_dot([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5]));
+        return source.Select(value => linalg.multi_dot([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5]));
     }
 
     /// <summary>
@@ -59,7 +58,7 @@ public class MultiDot
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => multi_dot([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5, value.Item6]));
+        return source.Select(value => linalg.multi_dot([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5, value.Item6]));
     }
 
     /// <summary>
@@ -67,7 +66,7 @@ public class MultiDot
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => multi_dot([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5, value.Item6, value.Item7]));
+        return source.Select(value => linalg.multi_dot([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5, value.Item6, value.Item7]));
     }
 
     /// <summary>
@@ -81,7 +80,7 @@ public class MultiDot
             if (tensors.Length < 2)
                 throw new ArgumentException("At least two tensors are required for matrix multiplication.");
 
-            return multi_dot(tensors);
+            return linalg.multi_dot(tensors);
         });
     }
 }

@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
-using static TorchSharp.torch.linalg;
 
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
@@ -26,6 +25,6 @@ public class TensorSolve
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor>> source)
     {
-        return source.Select(value => tensorsolve(value.Item1, value.Item2, Dimensions));
+        return source.Select(value => linalg.tensorsolve(value.Item1, value.Item2, Dimensions));
     }
 }

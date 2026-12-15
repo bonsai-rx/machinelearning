@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
-using static TorchSharp.torch.linalg;
 
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
@@ -19,6 +18,6 @@ public class Inverse
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tensor> source)
     {
-        return source.Select(inv);
+        return source.Select(linalg.inv);
     }
 }

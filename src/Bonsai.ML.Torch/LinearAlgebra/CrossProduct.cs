@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
-using static TorchSharp.torch.linalg;
 
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
@@ -25,6 +24,6 @@ public class CrossProduct
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor>> source)
     {
-        return source.Select(value => cross(value.Item1, value.Item2, Dimension));
+        return source.Select(value => linalg.cross(value.Item1, value.Item2, Dimension));
     }
 }

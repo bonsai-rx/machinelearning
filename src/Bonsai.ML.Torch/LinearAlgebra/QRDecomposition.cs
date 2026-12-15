@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using System.Reactive.Linq;
 using static TorchSharp.torch;
-using static TorchSharp.torch.linalg;
 
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
@@ -18,13 +17,13 @@ public class QRDecomposition
     /// Gets or sets the mode of the QR decomposition.
     /// </summary>
     [Description("The mode of the QR decomposition.")]
-    public QRMode Mode { get; set; }
+    public linalg.QRMode Mode { get; set; }
 
     /// <summary>
     /// Computes the QR decomposition of a matrix.
     /// </summary>
     public IObservable<QRDecompositionResult> Process(IObservable<Tensor> source)
     {
-        return source.Select(tensor => new QRDecompositionResult(qr(tensor, mode: Mode)));
+        return source.Select(tensor => new QRDecompositionResult(linalg.qr(tensor, mode: Mode)));
     }
 }
