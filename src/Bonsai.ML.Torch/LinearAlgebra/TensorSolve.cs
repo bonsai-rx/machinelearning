@@ -14,10 +14,10 @@ namespace Bonsai.ML.Torch.LinearAlgebra;
 public class TensorSolve
 {
     /// <summary>
-    /// Gets or sets the dimensions along which to perform the operation.
+    /// Gets or sets the dimensions of the first tensor to be moved. If not specified, no dimensions are moved.
     /// </summary>
     [TypeConverter(typeof(UnidimensionalArrayConverter))]
-    [Description("The dimensions along which to perform the operation.")]
+    [Description("The dimensions of the first tensor to be moved. If not specified, no dimensions are moved.")]
     public long[] Dimensions { get; set; } = [];
 
     /// <summary>
