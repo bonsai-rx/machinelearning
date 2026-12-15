@@ -7,8 +7,8 @@ using static TorchSharp.torch;
 namespace Bonsai.ML.Torch.LinearAlgebra;
 
 /// <summary>
-/// Represents an operator that performs optimized matrix multiplication of 2 or more tensors so
-/// that the fewest number of operations are performed.
+/// Represents an operator that performs matrix multiplication of 2 or more tensors, choosing the
+/// order that needs the fewest operations.
 /// </summary>
 /// <remarks>
 /// Every tensor in the input sequence must be 2D, except for the first or last tensor which may be
@@ -17,7 +17,7 @@ namespace Bonsai.ML.Torch.LinearAlgebra;
 /// otherwise the output will be 1D.
 /// </remarks>
 [Combinator]
-[Description("Performs optimized matrix multiplication of 2 or more tensors using the multi_dot function.")]
+[Description("Performs matrix multiplication of 2 or more tensors, choosing the order that needs the fewest operations.")]
 [WorkflowElementCategory(ElementCategory.Transform)]
 public class MultiDot
 {
