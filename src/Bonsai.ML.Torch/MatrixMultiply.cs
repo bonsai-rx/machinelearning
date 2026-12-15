@@ -19,7 +19,7 @@ public class MatrixMultiply
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor>> source)
     {
-        return source.Select(value => value.Item1.matmul(value.Item2));
+        return source.Select(value => MatMul([value.Item1, value.Item2]));
     }
 
     /// <summary>
@@ -27,7 +27,7 @@ public class MatrixMultiply
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => value.Item1.matmul(value.Item2).matmul(value.Item3));
+        return source.Select(value => MatMul([value.Item1, value.Item2, value.Item3]));
     }
 
     /// <summary>
@@ -35,7 +35,7 @@ public class MatrixMultiply
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => value.Item1.matmul(value.Item2).matmul(value.Item3).matmul(value.Item4));
+        return source.Select(value => MatMul([value.Item1, value.Item2, value.Item3, value.Item4]));
     }
 
     /// <summary>
@@ -43,7 +43,7 @@ public class MatrixMultiply
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => value.Item1.matmul(value.Item2).matmul(value.Item3).matmul(value.Item4).matmul(value.Item5));
+        return source.Select(value => MatMul([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5]));
     }
 
     /// <summary>
@@ -51,7 +51,7 @@ public class MatrixMultiply
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => value.Item1.matmul(value.Item2).matmul(value.Item3).matmul(value.Item4).matmul(value.Item5).matmul(value.Item6));
+        return source.Select(value => MatMul([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5, value.Item6]));
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ public class MatrixMultiply
     /// </summary>
     public IObservable<Tensor> Process(IObservable<Tuple<Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, Tensor>> source)
     {
-        return source.Select(value => value.Item1.matmul(value.Item2).matmul(value.Item3).matmul(value.Item4).matmul(value.Item5).matmul(value.Item6).matmul(value.Item7));
+        return source.Select(value => MatMul([value.Item1, value.Item2, value.Item3, value.Item4, value.Item5, value.Item6, value.Item7]));
     }
 
     /// <summary>
@@ -73,12 +73,17 @@ public class MatrixMultiply
             if (tensors.Length < 2)
                 throw new ArgumentException("At least two tensors are required for matrix multiplication.");
 
-            var result = tensors[0];
-            for (int i = 1; i < tensors.Length; i++)
-            {
-                result = result.matmul(tensors[i]);
-            }
-            return result;
+            return MatMul(tensors);
         });
+    }
+
+    static Tensor MatMul(Tensor[] tensors)
+    {
+        var result = tensors[0];
+        for (int i = 1; i < tensors.Length; i++)
+        {
+            result = result.matmul(tensors[i]);
+        }
+        return result;
     }
 }
