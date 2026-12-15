@@ -21,14 +21,14 @@ public class Norm
     public long[]? Dimensions { get; set; }
 
     /// <summary>
-    /// Gets or sets whether the reduced dimensions are retained in the result as dimensions with
-    /// size one.
+    /// Gets or sets a value indicating whether the reduced dimensions are retained in the result as
+    /// dimensions with size one.
     /// </summary>
     /// <remarks>
-    /// True indicates that the reduced dimensions are retained in the result as dimensions with
-    /// size one; otherwise, the reduced dimensions are removed from the result.
+    /// True to retain the reduced dimensions in the result as dimensions with size one; otherwise
+    /// they are removed from the result.
     /// </remarks>
-    [Description("True indicates that the reduced dimensions are retained in the result as dimensions with size one; otherwise, the reduced dimensions are removed from the result.")]
+    [Description("True to retain the reduced dimensions with size one; otherwise they are removed.")]
     public bool Keepdim { get; set; }
 
     /// <summary>

@@ -14,14 +14,14 @@ namespace Bonsai.ML.Torch.LinearAlgebra;
 public class SingularValueDecomposition
 {
     /// <summary>
-    /// Gets or sets whether to compute the full or reduced SVD.
+    /// Gets or sets a value indicating whether the full or the reduced SVD is computed.
     /// </summary>
     /// <remarks>
-    /// True indicates that the full SVD is computed and the vector matrices U and Vh may be padded
-    /// with extra columns/rows to make them square and unitary; otherwise, the reduced SVD is
-    /// computed and the vector matrices U and Vh have only the minimum number of columns/rows.
+    /// True to compute the full SVD, in which the vector matrices U and Vh may be padded with extra
+    /// columns/rows to make them square and unitary; otherwise the reduced SVD is computed, in which
+    /// U and Vh have only the minimum number of columns/rows.
     /// </remarks>
-    [Description("True indicates that the full SVD is computed and the vector matrices U and Vh have extra columns/rows to make them unitary; otherwise, the reduced SVD is computed and the vector matrices U and Vh have the minimum number of columns/rows.")]
+    [Description("True to compute the full SVD; otherwise the reduced SVD is computed.")]
     public bool FullMatrices { get; set; } = true;
 
     /// <summary>

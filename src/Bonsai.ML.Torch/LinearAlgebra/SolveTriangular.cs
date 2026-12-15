@@ -15,34 +15,35 @@ namespace Bonsai.ML.Torch.LinearAlgebra;
 public class SolveTriangular
 {
     /// <summary>
-    /// Gets or sets whether the first matrix is upper triangular.
+    /// Gets or sets a value indicating whether the first matrix is upper triangular.
     /// </summary>
     /// <remarks>
-    /// True indicates that the first matrix is upper triangular; otherwise, it is lower triangular.
+    /// True to treat the first matrix as upper triangular; otherwise it is treated as lower
+    /// triangular.
     /// </remarks>
-    [Description("True indicates that the first matrix is upper triangular; otherwise, it is lower triangular.")]
+    [Description("True to treat the first matrix as upper triangular; otherwise it is treated as lower triangular.")]
     public bool Upper { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets whether to solve the system with the first matrix on the left or right (AX = B
-    /// or XA = B).
+    /// Gets or sets a value indicating whether the system is solved with the first matrix on the
+    /// left (AX = B) or on the right (XA = B).
     /// </summary>
     /// <remarks>
-    /// True indicates that the system is solved with the first matrix on the left (AX = B);
-    /// otherwise, it is solved with the first matrix on the right (XA = B).
+    /// True to solve the system with the first matrix on the left (AX = B); otherwise it is solved
+    /// with the first matrix on the right (XA = B).
     /// </remarks>
-    [Description("True indicates that the system is solved with the first matrix on the left (AX = B); otherwise, it is solved with the first matrix on the right (XA = B).")]
+    [Description("True to solve AX = B, with the first matrix on the left; otherwise XA = B is solved.")]
     public bool Left { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets whether the first matrix has a unit diagonal, i.e., all diagonal elements are
-    /// assumed to be 1.
+    /// Gets or sets a value indicating whether the first matrix has a unit diagonal, i.e., all
+    /// diagonal elements are assumed to be 1.
     /// </summary>
     /// <remarks>
-    /// True indicates that the first matrix has a unit diagonal, i.e., all diagonal elements are
-    /// assumed to be 1; otherwise, the diagonal elements are used as-is.
+    /// True to assume that all diagonal elements of the first matrix are 1; otherwise the diagonal
+    /// elements are used as-is.
     /// </remarks>
-    [Description("True indicates that the first matrix has a unit diagonal, i.e., all diagonal elements are assumed to be 1; otherwise, the diagonal elements are used as-is.")]
+    [Description("True to assume that all diagonal elements of the first matrix are 1; otherwise they are used as-is.")]
     public bool UnitDiagonal { get; set; }
 
     /// <summary>
