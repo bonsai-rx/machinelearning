@@ -242,5 +242,6 @@ public abstract class PcaBaseModel : IDisposable
     public virtual void Dispose()
     {
         Components.Dispose();
+        GC.SuppressFinalize(this);
     }
 }
