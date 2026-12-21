@@ -77,6 +77,9 @@ public abstract class PcaBaseModel : IDisposable
     /// <summary>
     /// Fits the PCA model to the given data.
     /// </summary>
+    /// <remarks>
+    /// Online models update their current state with each call; other models are refitted from scratch.
+    /// </remarks>
     /// <param name="data">The data to fit, a 2D tensor with shape (samples x features).</param>
     public void Fit(Tensor data)
     {
@@ -127,6 +130,9 @@ public abstract class PcaBaseModel : IDisposable
     /// <summary>
     /// Fits the PCA model to the given data and transforms it.
     /// </summary>
+    /// <remarks>
+    /// Online models update their current state with each call; other models are refitted from scratch.
+    /// </remarks>
     /// <param name="data">
     /// The data to fit and transform, a 2D tensor with shape (samples x features).
     /// </param>

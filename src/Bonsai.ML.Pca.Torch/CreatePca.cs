@@ -14,6 +14,7 @@ namespace Bonsai.ML.Pca.Torch;
 /// Represents an operator that creates a PCA model.
 /// </summary>
 /// <remarks>
+/// The type of the output sequence is the class of the selected model, so the members available downstream change with <see cref="ModelType"/>.
 /// Each subscription receives its own unfitted model, which is disposed when the subscription ends.
 /// To share one model between several branches of a workflow, send it through a subject.
 /// </remarks>

@@ -8,6 +8,9 @@ namespace Bonsai.ML.Pca.Torch;
 /// <summary>
 /// Represents an operator that fits a PCA model to the input data.
 /// </summary>
+/// <remarks>
+/// Online models update their current state with each fit; offline models are refitted from scratch for each batch of data.
+/// </remarks>
 [Combinator]
 [Description("Fits a PCA model to the input data.")]
 [WorkflowElementCategory(ElementCategory.Sink)]
