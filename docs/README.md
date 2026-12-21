@@ -54,6 +54,9 @@ Interfaces with the [TorchSharp](https://github.com/dotnet/TorchSharp) package, 
 ### Bonsai.ML.Lds.Torch
 Linear dynamical systems implemented using the `Bonsai.ML.Torch` package for online filtering and smoothing of latent states and parameter estimation.
 
+### Bonsai.ML.Pca.Torch
+Principal component analysis implemented using the `Bonsai.ML.Torch` package, with standard, probabilistic and online models for reducing the dimensionality of data.
+
 ## Development Roadmap
 The ultimate goal of the `Bonsai.ML` project is to bring powerful machine learning tools into Bonsai to enable intelligent experimental control. To achieve this, our plan is to incorporate several different packages, models, frameworks, and language integrations. You can follow our progress by going to the [Bonsai ML development roadmap](https://github.com/orgs/bonsai-rx/projects/7).
 
