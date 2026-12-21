@@ -79,7 +79,46 @@ public class ModelInputTests
     }
 
     [TestMethod]
-    public void TestDisposeResetsModel()
+    public void TestCloneCopiesConfiguration()
+    {
+        foreach (var model in CreateModels(ScalarType.Float32))
+        {
+            ModelConfiguration.SetNonDefaultValues(model);
+            var clone = model.Clone();
+
+            Assert.AreNotSame(model, clone, model.GetType().Name);
+            Assert.AreEqual(model.GetType(), clone.GetType());
+            foreach (var property in ModelConfiguration.GetProperties(model))
+            {
+                Assert.AreEqual(property.GetValue(model), property.GetValue(clone), $"{model.GetType().Name}.{property.Name}");
+            }
+        }
+    }
+
+    [TestMethod]
+    public void TestCloneIsUnfitted()
+    {
+        manual_seed(0);
+        var data = randn(200, 4);
+
+        foreach (var model in CreateModels(ScalarType.Float32))
+        {
+            model.Fit(data);
+            var clone = model.Clone();
+            Assert.IsNull(clone.NumFeatures, model.GetType().Name);
+            Assert.ThrowsException<InvalidOperationException>(() => clone.Transform(data), model.GetType().Name);
+
+            clone.Fit(randn(200, 3));
+            Assert.AreEqual(3, clone.NumFeatures, model.GetType().Name);
+            Assert.AreEqual(4, model.NumFeatures, model.GetType().Name);
+
+            clone.Dispose();
+            Assert.AreEqual(2, model.Transform(data).size(1), model.GetType().Name);
+        }
+    }
+
+    [TestMethod]
+    public void TestDisposeReleasesTensors()
     {
         manual_seed(0);
         var data = randn(200, 4);
@@ -88,11 +127,12 @@ public class ModelInputTests
         {
             model.Fit(data);
             model.Dispose();
-            Assert.IsNull(model.NumFeatures, model.GetType().Name);
-            Assert.ThrowsException<InvalidOperationException>(() => model.Transform(data), model.GetType().Name);
 
-            model.Fit(randn(200, 3));
-            Assert.AreEqual(3, model.NumFeatures, model.GetType().Name);
+            var tensors = model.GetType().GetProperties().Where(property => property.PropertyType == typeof(Tensor));
+            foreach (var property in tensors)
+            {
+                Assert.IsTrue(((Tensor)property.GetValue(model)!).IsInvalid, $"{model.GetType().Name}.{property.Name}");
+            }
         }
     }
 

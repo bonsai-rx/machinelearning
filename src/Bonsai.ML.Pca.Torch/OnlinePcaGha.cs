@@ -18,6 +18,24 @@ public class OnlinePcaGha : PcaBaseModel
     private double _totalVariance;
 
     /// <summary>
+    /// Initializes a new instance of the <see cref="OnlinePcaGha"/> class.
+    /// </summary>
+    public OnlinePcaGha()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OnlinePcaGha"/> class with the configuration of the specified model.
+    /// </summary>
+    /// <param name="other">The model from which to copy the configuration.</param>
+    protected OnlinePcaGha(OnlinePcaGha other)
+        : base(other)
+    {
+        LearningRate = other.LearningRate;
+        Generator = other.Generator;
+    }
+
+    /// <summary>
     /// Gets the number of samples that have been used to fit the model.
     /// </summary>
     [XmlIgnore]
@@ -42,6 +60,9 @@ public class OnlinePcaGha : PcaBaseModel
     [XmlIgnore]
     [Description("The random number generator used for initializing the model.")]
     public Generator? Generator { get; set; }
+
+    /// <inheritdoc/>
+    public override PcaBaseModel Clone() => new OnlinePcaGha(this);
 
     /// <inheritdoc/>
     protected override bool IsIncremental => true;
@@ -109,8 +130,5 @@ public class OnlinePcaGha : PcaBaseModel
     {
         base.Dispose();
         Mean.Dispose();
-        Mean = empty(0);
-        SampleCount = 0;
-        _totalVariance = 0;
     }
 }

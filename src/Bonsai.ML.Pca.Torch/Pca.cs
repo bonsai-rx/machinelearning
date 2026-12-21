@@ -11,6 +11,22 @@ namespace Bonsai.ML.Pca.Torch;
 public class Pca : PcaBaseModel
 {
     /// <summary>
+    /// Initializes a new instance of the <see cref="Pca"/> class.
+    /// </summary>
+    public Pca()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Pca"/> class with the configuration of the specified model.
+    /// </summary>
+    /// <param name="other">The model from which to copy the configuration.</param>
+    protected Pca(Pca other)
+        : base(other)
+    {
+    }
+
+    /// <summary>
     /// Gets the mean of the fitted data.
     /// </summary>
     [XmlIgnore]
@@ -21,6 +37,9 @@ public class Pca : PcaBaseModel
     /// </summary>
     [XmlIgnore]
     public Tensor SingularValues { get; private set; } = empty(0);
+
+    /// <inheritdoc/>
+    public override PcaBaseModel Clone() => new Pca(this);
 
     /// <inheritdoc/>
     protected override void FitCore(Tensor data)
@@ -53,8 +72,6 @@ public class Pca : PcaBaseModel
     {
         base.Dispose();
         Mean.Dispose();
-        Mean = empty(0);
         SingularValues.Dispose();
-        SingularValues = empty(0);
     }
 }

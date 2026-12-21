@@ -18,6 +18,26 @@ namespace Bonsai.ML.Pca.Torch;
 public class ProbabilisticPca : PcaBaseModel
 {
     /// <summary>
+    /// Initializes a new instance of the <see cref="ProbabilisticPca"/> class.
+    /// </summary>
+    public ProbabilisticPca()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ProbabilisticPca"/> class with the configuration of the specified model.
+    /// </summary>
+    /// <param name="other">The model from which to copy the configuration.</param>
+    protected ProbabilisticPca(ProbabilisticPca other)
+        : base(other)
+    {
+        InitialVariance = other.InitialVariance;
+        Iterations = other.Iterations;
+        Tolerance = other.Tolerance;
+        Generator = other.Generator;
+    }
+
+    /// <summary>
     /// Gets the mean of the fitted data.
     /// </summary>
     [XmlIgnore]
@@ -62,6 +82,9 @@ public class ProbabilisticPca : PcaBaseModel
     [XmlIgnore]
     [Description("The random number generator used for initializing the model.")]
     public Generator? Generator { get; set; }
+
+    /// <inheritdoc/>
+    public override PcaBaseModel Clone() => new ProbabilisticPca(this);
 
     /// <inheritdoc/>
     protected override void ValidateParameters()
@@ -178,9 +201,6 @@ public class ProbabilisticPca : PcaBaseModel
     {
         base.Dispose();
         Mean.Dispose();
-        Mean = empty(0);
-        Variance = 0.0;
         LogLikelihood.Dispose();
-        LogLikelihood = empty(0);
     }
 }

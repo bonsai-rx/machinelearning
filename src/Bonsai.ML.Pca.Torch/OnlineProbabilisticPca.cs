@@ -25,6 +25,28 @@ public class OnlineProbabilisticPca : PcaBaseModel
     private long _stepCount = 0;
 
     /// <summary>
+    /// Initializes a new instance of the <see cref="OnlineProbabilisticPca"/> class.
+    /// </summary>
+    public OnlineProbabilisticPca()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OnlineProbabilisticPca"/> class with the configuration of the specified model.
+    /// </summary>
+    /// <param name="other">The model from which to copy the configuration.</param>
+    protected OnlineProbabilisticPca(OnlineProbabilisticPca other)
+        : base(other)
+    {
+        Rho = other.Rho;
+        Kappa = other.Kappa;
+        InitialVariance = other.InitialVariance;
+        ReorthogonalizePeriod = other.ReorthogonalizePeriod;
+        SampleOffset = other.SampleOffset;
+        Generator = other.Generator;
+    }
+
+    /// <summary>
     /// Gets the mean of the fitted data.
     /// </summary>
     [XmlIgnore]
@@ -88,6 +110,9 @@ public class OnlineProbabilisticPca : PcaBaseModel
     [XmlIgnore]
     [Description("The random number generator used for initializing the model.")]
     public Generator? Generator { get; set; }
+
+    /// <inheritdoc/>
+    public override PcaBaseModel Clone() => new OnlineProbabilisticPca(this);
 
     /// <inheritdoc/>
     protected override bool IsIncremental => true;
@@ -270,26 +295,11 @@ public class OnlineProbabilisticPca : PcaBaseModel
     public override void Dispose()
     {
         base.Dispose();
-
         Mean.Dispose();
-        Mean = empty(0);
-        Variance = 0.0;
-
-        _stepCount = 0;
-
         _identityComponents.Dispose();
-        _identityComponents = empty(0);
-
         _Cxz.Dispose();
-        _Cxz = empty(0);
-
         _mz.Dispose();
-        _mz = empty(0);
-
         _Czz.Dispose();
-        _Czz = empty(0);
-
         _sxx.Dispose();
-        _sxx = empty(0);
     }
 }

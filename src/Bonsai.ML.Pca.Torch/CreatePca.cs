@@ -13,6 +13,10 @@ namespace Bonsai.ML.Pca.Torch;
 /// <summary>
 /// Represents an operator that creates a PCA model.
 /// </summary>
+/// <remarks>
+/// Each subscription receives its own unfitted model, which is disposed when the subscription ends.
+/// To share one model between several branches of a workflow, send it through a subject.
+/// </remarks>
 [XmlInclude(typeof(Pca))]
 [XmlInclude(typeof(ProbabilisticPca))]
 [XmlInclude(typeof(OnlineProbabilisticPca))]
@@ -24,7 +28,7 @@ public class CreatePca : ZeroArgumentExpressionBuilder, INamedElement, ICustomTy
     string INamedElement.Name => $"CreatePca.{ModelType}";
 
     /// <summary>
-    /// Gets or sets the PCA model to create.
+    /// Gets or sets the model whose configuration is used to create each PCA model.
     /// </summary>
     [Browsable(false)]
     public PcaBaseModel Model { get; set; } = new Pca();
@@ -71,11 +75,11 @@ public class CreatePca : ZeroArgumentExpressionBuilder, INamedElement, ICustomTy
         return Expression.Call(genericMethod, Expression.Constant(Model));
     }
 
-    static IObservable<T> Process<T>(T model) where T : PcaBaseModel
+    static IObservable<T> Process<T>(T template) where T : PcaBaseModel
     {
         return Observable.Using(
-            () => model,
-            m => Observable.Return(m).Concat(Observable.Never(m)));
+            () => (T)template.Clone(),
+            model => Observable.Return(model).Concat(Observable.Never<T>()));
     }
 
     PropertyDescriptorCollection ICustomTypeDescriptor.GetProperties(Attribute[]? attributes)

@@ -12,6 +12,24 @@ namespace Bonsai.ML.Pca.Torch;
 public abstract class PcaBaseModel : IDisposable
 {
     /// <summary>
+    /// Initializes a new instance of the <see cref="PcaBaseModel"/> class.
+    /// </summary>
+    protected PcaBaseModel()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PcaBaseModel"/> class with the configuration of the specified model.
+    /// </summary>
+    /// <param name="other">The model from which to copy the configuration.</param>
+    protected PcaBaseModel(PcaBaseModel other)
+    {
+        NumComponents = other.NumComponents;
+        Device = other.Device;
+        Type = other.Type;
+    }
+
+    /// <summary>
     /// Gets the number of features in the fitted data, or <see langword="null"/> if the model has not been fitted.
     /// </summary>
     [XmlIgnore]
@@ -49,6 +67,12 @@ public abstract class PcaBaseModel : IDisposable
     /// instead of replacing it.
     /// </summary>
     protected virtual bool IsIncremental => false;
+
+    /// <summary>
+    /// Constructs a new unfitted model with the same configuration.
+    /// </summary>
+    /// <returns>A new unfitted model with the same configuration as this model.</returns>
+    public abstract PcaBaseModel Clone();
 
     /// <summary>
     /// Fits the PCA model to the given data.
@@ -207,12 +231,10 @@ public abstract class PcaBaseModel : IDisposable
     }
 
     /// <summary>
-    /// Releases all resources used by the PCA model and returns it to the unfitted state.
+    /// Releases all resources used by the PCA model.
     /// </summary>
     public virtual void Dispose()
     {
         Components.Dispose();
-        Components = empty(0);
-        NumFeatures = null;
     }
 }
