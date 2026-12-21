@@ -12,10 +12,10 @@ namespace Bonsai.ML.Pca.Torch;
 public abstract class PcaBaseModel : IDisposable
 {
     /// <summary>
-    /// Gets the number of features in the fitted data.
+    /// Gets the number of features in the fitted data, or <see langword="null"/> if the model has not been fitted.
     /// </summary>
     [XmlIgnore]
-    public int NumFeatures { get; private set; } = -1;
+    public int? NumFeatures { get; private set; }
 
     /// <summary>
     /// Gets the components of the fitted model, a 2D tensor with shape (features x components).
@@ -63,7 +63,7 @@ public abstract class PcaBaseModel : IDisposable
         if (NumComponents > numFeatures)
             throw new ArgumentException($"Number of components cannot be greater than the number of features. Number of components: {NumComponents}, number of features: {numFeatures}.", nameof(data));
 
-        var update = IsIncremental && NumFeatures >= 0;
+        var update = IsIncremental && NumFeatures.HasValue;
         if (update)
             CheckFittedState(numFeatures);
 
@@ -175,7 +175,7 @@ public abstract class PcaBaseModel : IDisposable
 
     private void CheckFitted()
     {
-        if (NumFeatures < 0)
+        if (!NumFeatures.HasValue)
             throw new InvalidOperationException("Model has not yet been fitted. You should call one of the Fit() or the FitAndTransform() methods first.");
     }
 
@@ -213,6 +213,6 @@ public abstract class PcaBaseModel : IDisposable
     {
         Components.Dispose();
         Components = empty(0);
-        NumFeatures = -1;
+        NumFeatures = null;
     }
 }

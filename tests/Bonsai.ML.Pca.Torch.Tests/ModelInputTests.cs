@@ -64,6 +64,21 @@ public class ModelInputTests
     }
 
     [TestMethod]
+    public void TestNewModelIsUnfitted()
+    {
+        var data = randn(200, 4);
+
+        foreach (var model in CreateModels(ScalarType.Float32))
+        {
+            Assert.IsNull(model.NumFeatures, model.GetType().Name);
+            Assert.ThrowsException<InvalidOperationException>(() => model.Transform(data), model.GetType().Name);
+
+            model.Fit(data);
+            Assert.AreEqual(4, model.NumFeatures, model.GetType().Name);
+        }
+    }
+
+    [TestMethod]
     public void TestDisposeResetsModel()
     {
         manual_seed(0);
@@ -73,7 +88,7 @@ public class ModelInputTests
         {
             model.Fit(data);
             model.Dispose();
-            Assert.AreEqual(-1, model.NumFeatures, model.GetType().Name);
+            Assert.IsNull(model.NumFeatures, model.GetType().Name);
             Assert.ThrowsException<InvalidOperationException>(() => model.Transform(data), model.GetType().Name);
 
             model.Fit(randn(200, 3));
