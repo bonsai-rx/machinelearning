@@ -7,6 +7,7 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
@@ -16,6 +17,12 @@
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="*.bonsai">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bonsai.ML.Tests.Utilities\Bonsai.ML.Tests.Utilities.csproj" />
     <ProjectReference Include="..\..\src\Bonsai.ML.Pca.Torch\Bonsai.ML.Pca.Torch.csproj" />
     <ProjectReference Include="..\..\src\Bonsai.ML.Torch-cpu\Bonsai.ML.Torch-cpu.csproj" />
   </ItemGroup>
