@@ -13,11 +13,6 @@ namespace Bonsai.ML.Pca.Torch;
 [WorkflowElementCategory(ElementCategory.Transform)]
 public class Reconstruct
 {
-    private static Tensor ReconstructData(PcaBaseModel model, Tensor data)
-    {
-        return model.Reconstruct(data);
-    }
-
     /// <summary>
     /// Reconstructs the input data from transformed data using a PCA model.
     /// </summary>
@@ -31,10 +26,7 @@ public class Reconstruct
     /// </returns>
     public IObservable<Tensor> Process<T>(IObservable<Tuple<T, Tensor>> source) where T : PcaBaseModel
     {
-        return source.Select(value =>
-        {
-            return ReconstructData(value.Item1, value.Item2);
-        });
+        return source.Select(value => value.Item1.Reconstruct(value.Item2));
     }
 
     /// <summary>
@@ -50,9 +42,6 @@ public class Reconstruct
     /// </returns>
     public IObservable<Tensor> Process<T>(IObservable<Tuple<Tensor, T>> source) where T : PcaBaseModel
     {
-        return source.Select(value =>
-        {
-            return ReconstructData(value.Item2, value.Item1);
-        });
+        return source.Select(value => value.Item2.Reconstruct(value.Item1));
     }
 }

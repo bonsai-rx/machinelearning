@@ -13,11 +13,6 @@ namespace Bonsai.ML.Pca.Torch;
 [WorkflowElementCategory(ElementCategory.Transform)]
 public class Transform
 {
-    private static Tensor TransformData(PcaBaseModel model, Tensor data)
-    {
-        return model.Transform(data);
-    }
-
     /// <summary>
     /// Transforms input data using a PCA model.
     /// </summary>
@@ -31,10 +26,7 @@ public class Transform
     /// </returns>
     public IObservable<Tensor> Process<T>(IObservable<Tuple<T, Tensor>> source) where T : PcaBaseModel
     {
-        return source.Select(value =>
-        {
-            return TransformData(value.Item1, value.Item2);
-        });
+        return source.Select(value => value.Item1.Transform(value.Item2));
     }
 
     /// <summary>
@@ -50,9 +42,6 @@ public class Transform
     /// </returns>
     public IObservable<Tensor> Process<T>(IObservable<Tuple<Tensor, T>> source) where T : PcaBaseModel
     {
-        return source.Select(value =>
-        {
-            return TransformData(value.Item2, value.Item1);
-        });
+        return source.Select(value => value.Item2.Transform(value.Item1));
     }
 }

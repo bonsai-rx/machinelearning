@@ -13,11 +13,6 @@ namespace Bonsai.ML.Pca.Torch;
 [WorkflowElementCategory(ElementCategory.Sink)]
 public class Fit
 {
-    private void FitModel(PcaBaseModel model, Tensor data)
-    {
-        model.Fit(data);
-    }
-
     /// <summary>
     /// Fits a PCA model to the input data.
     /// </summary>
@@ -31,10 +26,7 @@ public class Fit
     /// </returns>
     public IObservable<Tuple<T, Tensor>> Process<T>(IObservable<Tuple<T, Tensor>> source) where T : PcaBaseModel
     {
-        return source.Do((value) =>
-        {
-            FitModel(value.Item1, value.Item2);
-        });
+        return source.Do(value => value.Item1.Fit(value.Item2));
     }
 
     /// <summary>
@@ -50,9 +42,6 @@ public class Fit
     /// </returns>
     public IObservable<Tuple<Tensor, T>> Process<T>(IObservable<Tuple<Tensor, T>> source) where T : PcaBaseModel
     {
-        return source.Do((value) =>
-        {
-            FitModel(value.Item2, value.Item1);
-        });
+        return source.Do(value => value.Item2.Fit(value.Item1));
     }
 }

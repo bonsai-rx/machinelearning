@@ -13,11 +13,6 @@ namespace Bonsai.ML.Pca.Torch;
 [WorkflowElementCategory(ElementCategory.Transform)]
 public class FitAndTransform
 {
-    private static Tensor FitModelAndTransformData(PcaBaseModel model, Tensor data)
-    {
-        return model.FitAndTransform(data);
-    }
-
     /// <summary>
     /// Fits a PCA model to the input data and transforms it.
     /// </summary>
@@ -32,11 +27,7 @@ public class FitAndTransform
     /// </returns>
     public IObservable<Tuple<T, Tensor>> Process<T>(IObservable<Tuple<T, Tensor>> source) where T : PcaBaseModel
     {
-        return source.Select((value) =>
-        {
-            var transformed = FitModelAndTransformData(value.Item1, value.Item2);
-            return Tuple.Create(value.Item1, transformed);
-        });
+        return source.Select(value => Tuple.Create(value.Item1, value.Item1.FitAndTransform(value.Item2)));
     }
 
     /// <summary>
@@ -53,10 +44,6 @@ public class FitAndTransform
     /// </returns>
     public IObservable<Tuple<Tensor, T>> Process<T>(IObservable<Tuple<Tensor, T>> source) where T : PcaBaseModel
     {
-        return source.Select((value) =>
-        {
-            var transformed = FitModelAndTransformData(value.Item2, value.Item1);
-            return Tuple.Create(transformed, value.Item2);
-        });
+        return source.Select(value => Tuple.Create(value.Item2.FitAndTransform(value.Item1), value.Item2));
     }
 }
