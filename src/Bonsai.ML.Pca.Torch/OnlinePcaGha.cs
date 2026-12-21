@@ -50,7 +50,7 @@ public class OnlinePcaGha : PcaBaseModel
     /// <summary>
     /// Gets or sets the learning rate, relative to the total variance of the data.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The learning rate used when updating the components, relative to the total variance of the data.")]
     public double LearningRate { get; set; } = 0.1;
 

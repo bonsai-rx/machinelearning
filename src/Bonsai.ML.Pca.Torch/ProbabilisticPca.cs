@@ -58,21 +58,21 @@ public class ProbabilisticPca : PcaBaseModel
     /// <summary>
     /// Gets or sets the initial variance of the isotropic Gaussian noise model.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The initial variance of the isotropic Gaussian noise model.")]
     public double InitialVariance { get; set; } = 1.0;
 
     /// <summary>
     /// Gets or sets the maximum number of iterations used for fitting the model.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The maximum number of iterations used for fitting the model.")]
     public int Iterations { get; set; } = 100;
 
     /// <summary>
     /// Gets or sets the tolerance for convergence when fitting the model.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The tolerance for convergence when fitting the model.")]
     public double Tolerance { get; set; } = 1e-5;
 

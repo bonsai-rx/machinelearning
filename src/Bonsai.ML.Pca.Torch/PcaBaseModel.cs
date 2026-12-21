@@ -44,7 +44,7 @@ public abstract class PcaBaseModel : IDisposable
     /// <summary>
     /// Gets or sets the number of principal components kept by the model.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The number of principal components kept by the model.")]
     public int NumComponents { get; set; } = 2;
 

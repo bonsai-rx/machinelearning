@@ -64,7 +64,7 @@ public class OnlineProbabilisticPca : PcaBaseModel
     /// <remarks>
     /// Rho must be in the range (0, 1). Only one of Rho or Kappa should be specified.
     /// </remarks>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The constant learning rate parameter. Only one of Rho or Kappa should be specified.")]
     public double? Rho { get; set; } = 0.1;
 
@@ -75,14 +75,14 @@ public class OnlineProbabilisticPca : PcaBaseModel
     /// Kappa must be in the range (0.5, 1]. The learning rate of update t, counting from one, is
     /// (t + 1 + SampleOffset)^(-Kappa). Only one of Rho or Kappa should be specified.
     /// </remarks>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The exponent in the learning rate schedule. Only one of Rho or Kappa should be specified.")]
     public double? Kappa { get; set; }
 
     /// <summary>
     /// Gets or sets the initial variance of the isotropic Gaussian noise model.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The initial variance of the isotropic Gaussian noise model.")]
     public double InitialVariance { get; set; } = 1.0;
 
@@ -93,14 +93,14 @@ public class OnlineProbabilisticPca : PcaBaseModel
     /// Represented as the number of update steps between reorthogonalization operations.
     /// If not specified, reorthogonalization is not performed.
     /// </remarks>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The number of update steps between reorthogonalization operations. If not specified, reorthogonalization is not performed.")]
     public int? ReorthogonalizePeriod { get; set; }
 
     /// <summary>
     /// Gets or sets the sample offset used in the learning rate schedule when Kappa is specified.
     /// </summary>
-    [Category("ModelParameters")]
+    [Category("Model Parameters")]
     [Description("The sample offset used in the learning rate schedule when Kappa is specified. If not specified, the decaying learning rate starts from the first sample.")]
     public int? SampleOffset { get; set; }
 
