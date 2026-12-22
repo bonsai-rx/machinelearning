@@ -22,3 +22,5 @@
   href: Torch/torch-overview.md
 - name: Lds.Torch
   href: Lds.Torch/lds-torch-overview.md
+- name: Pca.Torch
+  href: Pca.Torch/pca-torch-overview.md
