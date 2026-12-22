@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.0"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xmlns:p1="clr-namespace:Bonsai.ML.Lds.Torch;assembly=Bonsai.ML.Lds.Torch"
+                 xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
+                 xmlns="https://bonsai-rx.org/2018/workflow">
+  <Workflow>
+    <Nodes>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>TrainingData</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ExpectationMaximization">
+          <p1:NumStates>2</p1:NumStates>
+          <p1:MaxIterations>10</p1:MaxIterations>
+          <p1:Tolerance>0.0001</p1:Tolerance>
+          <p1:Verbose>true</p1:Verbose>
+          <p1:EstimateTransitionMatrix>true</p1:EstimateTransitionMatrix>
+          <p1:EstimateMeasurementFunction>true</p1:EstimateMeasurementFunction>
+          <p1:EstimateProcessNoiseCovariance>true</p1:EstimateProcessNoiseCovariance>
+          <p1:EstimateMeasurementNoiseCovariance>true</p1:EstimateMeasurementNoiseCovariance>
+          <p1:EstimateInitialMean>true</p1:EstimateInitialMean>
+          <p1:EstimateInitialCovariance>true</p1:EstimateInitialCovariance>
+          <p1:EstimateStateOffset>false</p1:EstimateStateOffset>
+          <p1:EstimateObservationOffset>false</p1:EstimateObservationOffset>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="rx:Condition">
+        <Name>Finished</Name>
+        <Workflow>
+          <Nodes>
+            <Expression xsi:type="WorkflowInput">
+              <Name>Source1</Name>
+            </Expression>
+            <Expression xsi:type="MemberSelector">
+              <Selector>Finished</Selector>
+            </Expression>
+            <Expression xsi:type="WorkflowOutput" />
+          </Nodes>
+          <Edges>
+            <Edge From="0" To="1" Label="Source1" />
+            <Edge From="1" To="2" Label="Source1" />
+          </Edges>
+        </Workflow>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Parameters</Selector>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:CreateKalmanFilter">
+          <p1:Type>Float32</p1:Type>
+          <p1:NumStates xsi:nil="true" />
+          <p1:NumObservations xsi:nil="true" />
+          <p1:TransitionMatrix />
+          <p1:MeasurementFunction />
+          <p1:ProcessNoiseVariance />
+          <p1:MeasurementNoiseVariance />
+          <p1:InitialMean />
+          <p1:InitialCovariance />
+          <p1:StateOffset />
+          <p1:ObservationOffset />
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="rx:BehaviorSubject">
+        <Name>KalmanFilter</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Observation</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>KalmanFilter</Name>
+      </Expression>
+      <Expression xsi:type="PropertyMapping">
+        <PropertyMappings>
+          <Property Name="Model" />
+        </PropertyMappings>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:Filter" />
+      </Expression>
+      <Expression xsi:type="rx:PublishSubject">
+        <Name>FilteredState</Name>
+      </Expression>
+    </Nodes>
+    <Edges>
+      <Edge From="0" To="1" Label="Source1" />
+      <Edge From="1" To="2" Label="Source1" />
+      <Edge From="2" To="3" Label="Source1" />
+      <Edge From="3" To="4" Label="Source1" />
+      <Edge From="4" To="5" Label="Source1" />
+      <Edge From="6" To="9" Label="Source1" />
+      <Edge From="7" To="8" Label="Source1" />
+      <Edge From="8" To="9" Label="Source2" />
+      <Edge From="9" To="10" Label="Source1" />
+    </Edges>
+  </Workflow>
+</WorkflowBuilder>
